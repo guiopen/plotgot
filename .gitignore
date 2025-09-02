@@ -1,0 +1,10 @@
+# artifacts
+package.json.md5
+node_modules/
+wailsjs/
+build/
+.svelte-kit/
+
+# others
+.vscode/
+.idea/
