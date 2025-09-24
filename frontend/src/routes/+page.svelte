@@ -1,12 +1,5 @@
-<div>
-	<h1>Plotgot</h1>
-</div>
+<script lang="ts">
+	import TextEditor from "$lib/components/text-editor/TextEditor.svelte"
+</script>
 
-<style>
-	div {
-		width: 100%;
-		height: 100vh;
-		display: flex;
-		background: white;
-	}
-</style>
+<TextEditor></TextEditor>
