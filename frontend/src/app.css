@@ -1,1 +1,46 @@
 @import "node_modules/modern-normalize/modern-normalize.css";
+
+:root {
+	--main-background-color: rgb(255, 255, 255);
+	--main-text-color: rgb(0, 0, 0);
+	--accent-color: rgb(205, 205, 205);
+}
+
+[data-theme="dark"] {
+	--main-background-color: rgb(0, 0, 0);
+	--main-text-color: rgb(255, 255, 255);
+	--accent-color: rgb(50, 50, 50);
+}
+
+html,
+body {
+	height: 100%;
+}
+
+@font-face {
+	font-family: "Courier Prime";
+	src: url("/src/static/fonts/CourierPrime-Regular.ttf") format("truetype");
+	font-weight: normal;
+	font-style: normal;
+}
+
+@font-face {
+	font-family: "Courier Prime";
+	src: url("/src/static/fonts/CourierPrime-Bold.ttf") format("truetype");
+	font-weight: bold;
+	font-style: normal;
+}
+
+@font-face {
+	font-family: "Courier Prime";
+	src: url("/src/static/fonts/CourierPrime-Italic.ttf") format("truetype");
+	font-weight: normal;
+	font-style: italic;
+}
+
+@font-face {
+	font-family: "Courier Prime";
+	src: url("/src/static/fonts/CourierPrime-BoldItalic.ttf") format("truetype");
+	font-weight: bold;
+	font-style: italic;
+}
