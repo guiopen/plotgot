@@ -6,37 +6,62 @@
 		standardKeymap,
 	} from "@codemirror/commands"
 	import {drawSelection, EditorView, keymap} from "@codemirror/view"
+	import {Compartment} from "@codemirror/state"
 	import {onMount, onDestroy} from "svelte"
 	import {commonmarkLanguage} from "@codemirror/lang-markdown"
 	import {defaultHighlightStyle, syntaxHighlighting} from "@codemirror/language"
 	import {searchKeymap} from "@codemirror/search"
+	import clamp from "$lib/utils/clamp"
+
+	const MIN_FONT_SIZE = 12
+	const MAX_FONT_SIZE = 36
+	const FONT_SIZE_STEP = 4
 
 	let fontSize = $state(20)
+
+	// This is needed so codemirror can update the cursor when font size changes
+	let fontSizeCompartment = new Compartment()
 
 	let editorContainer: HTMLDivElement
 	let editorView: EditorView
 
+	function fontSizeTheme(size: number) {
+		return EditorView.theme({
+			".cm-content": {
+				fontSize: `${size}px`,
+			},
+		})
+	}
+
+	function updateFontSize(newSize: number) {
+		fontSize = clamp(newSize, MIN_FONT_SIZE, MAX_FONT_SIZE)
+		if (editorView) {
+			editorView.dispatch({
+				effects: fontSizeCompartment.reconfigure(fontSizeTheme(fontSize)),
+			})
+		}
+	}
+
 	function increaseFontSize(): boolean {
-		const maxFontSize = 36
-		fontSize = Math.min(fontSize + 4, maxFontSize)
+		updateFontSize(fontSize + FONT_SIZE_STEP)
 		return true
 	}
+
 	function decreaseFontSize(): boolean {
-		const minFontSize = 12
-		fontSize = Math.max(fontSize - 4, minFontSize)
+		updateFontSize(fontSize - FONT_SIZE_STEP)
 		return true
 	}
 
 	onMount(() => {
 		editorView = new EditorView({
 			parent: editorContainer,
-			doc: `*CodeMirror* Markdown \`mode\` **negrito**`,
 			extensions: [
 				syntaxHighlighting(defaultHighlightStyle),
-				EditorView.lineWrapping,
 				drawSelection(),
 				history(),
 				commonmarkLanguage,
+				EditorView.lineWrapping,
+				fontSizeCompartment.of(fontSizeTheme(fontSize)),
 				keymap.of([
 					...standardKeymap,
 					...historyKeymap,
@@ -58,7 +83,6 @@
 
 <div
 	class="editorContainer"
-	style="--editor-font-size: {fontSize}px;"
 	bind:this={editorContainer}
 ></div>
 
@@ -77,7 +101,6 @@
 
 	:global(.cm-editor .cm-content) {
 		font-family: "Courier Prime";
-		font-size: var(--editor-font-size);
 		color: var(--main-text-color);
 	}
 </style>
