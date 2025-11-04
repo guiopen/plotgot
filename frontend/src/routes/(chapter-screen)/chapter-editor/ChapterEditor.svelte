@@ -105,6 +105,7 @@
 	}
 
 	:global(.cm-editor .cm-content) {
+		/* 1px of padding is needed so we dont hide the cursor */
 		padding: 1px;
 	}
 
