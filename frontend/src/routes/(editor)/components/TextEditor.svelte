@@ -14,12 +14,12 @@
 	import clamp from "$lib/utils/clamp"
 
 	const MIN_FONT_SIZE = 12
-	const MAX_FONT_SIZE = 36
+	const MAX_FONT_SIZE = 48
 	const FONT_SIZE_STEP = 4
 
 	let fontSize = $state(20)
 
-	// This is needed so codemirror can update the cursor when font size changes
+	// This is needed so codemirror can update cursor size and position when font size changes
 	let fontSizeCompartment = new Compartment()
 
 	let editorContainer: HTMLDivElement
@@ -27,7 +27,7 @@
 
 	function fontSizeTheme(size: number) {
 		return EditorView.theme({
-			".cm-content": {
+			".cm-line": {
 				fontSize: `${size}px`,
 			},
 		})
@@ -88,19 +88,31 @@
 
 <style>
 	.editorContainer {
-		width: 100%;
 		height: 100%;
-		background-color: var(--main-background-color);
 	}
 
 	:global(.cm-editor) {
-		width: 100%;
 		height: 100%;
 		background-color: var(--main-background-color);
 	}
 
+	:global(.cm-editor.cm-focused) {
+		outline: none;
+	}
+
+	:global(.cm-editor .cm-cursor) {
+		border-left-width: 2px;
+	}
+
 	:global(.cm-editor .cm-content) {
+		padding: 1px;
+	}
+
+	:global(.cm-editor .cm-line) {
 		font-family: "Courier Prime";
 		color: var(--main-text-color);
+		line-height: 1;
+		margin-bottom: 0.1em;
+		padding: 0;
 	}
 </style>
