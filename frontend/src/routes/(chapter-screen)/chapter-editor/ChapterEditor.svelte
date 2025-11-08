@@ -8,10 +8,11 @@
 	import {drawSelection, EditorView, keymap} from "@codemirror/view"
 	import {Compartment} from "@codemirror/state"
 	import {onMount, onDestroy} from "svelte"
-	import {commonmarkLanguage} from "@codemirror/lang-markdown"
-	import {defaultHighlightStyle, syntaxHighlighting} from "@codemirror/language"
+	import {markdownLanguage} from "@codemirror/lang-markdown"
+	import {syntaxHighlighting} from "@codemirror/language"
 	import {searchKeymap} from "@codemirror/search"
 	import clamp from "$lib/utils/clamp"
+	import markdownHighlightStyle from "./markdownHighlightStyle"
 
 	const MIN_FONT_SIZE = 12
 	const MAX_FONT_SIZE = 48
@@ -56,10 +57,10 @@
 		editorView = new EditorView({
 			parent: editorContainer,
 			extensions: [
-				syntaxHighlighting(defaultHighlightStyle),
+				syntaxHighlighting(markdownHighlightStyle),
 				drawSelection(),
 				history(),
-				commonmarkLanguage,
+				markdownLanguage,
 				EditorView.lineWrapping,
 				fontSizeCompartment.of(fontSizeTheme(fontSize)),
 				keymap.of([
