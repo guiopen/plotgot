@@ -19,28 +19,28 @@ body {
 
 @font-face {
 	font-family: "Courier Prime";
-	src: url("/src/static/fonts/CourierPrime-Regular.ttf") format("truetype");
+	src: url("/src/assets/fonts/CourierPrime-Regular.ttf") format("truetype");
 	font-weight: normal;
 	font-style: normal;
 }
 
 @font-face {
 	font-family: "Courier Prime";
-	src: url("/src/static/fonts/CourierPrime-Bold.ttf") format("truetype");
+	src: url("/src/assets/fonts/CourierPrime-Bold.ttf") format("truetype");
 	font-weight: bold;
 	font-style: normal;
 }
 
 @font-face {
 	font-family: "Courier Prime";
-	src: url("/src/static/fonts/CourierPrime-Italic.ttf") format("truetype");
+	src: url("/src/assets/fonts/CourierPrime-Italic.ttf") format("truetype");
 	font-weight: normal;
 	font-style: italic;
 }
 
 @font-face {
 	font-family: "Courier Prime";
-	src: url("/src/static/fonts/CourierPrime-BoldItalic.ttf") format("truetype");
+	src: url("/src/assets/fonts/CourierPrime-BoldItalic.ttf") format("truetype");
 	font-weight: bold;
 	font-style: italic;
 }
