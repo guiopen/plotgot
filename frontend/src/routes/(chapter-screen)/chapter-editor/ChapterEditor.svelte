@@ -111,7 +111,7 @@
 	}
 
 	:global(.cm-editor .cm-line) {
-		font-family: "Courier Prime";
+		font-family: "JetBrains Mono";
 		color: var(--main-text-color);
 		line-height: 1;
 		margin-bottom: 0.1em;

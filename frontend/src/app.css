@@ -15,32 +15,27 @@
 html,
 body {
 	height: 100%;
+	font-synthesis: none;
+	font-variant-ligatures: none;
+	/* Characters modified by each font feature:
+		cv06: m
+		cv07: w
+		cv09: f
+		cv10: r
+		cv11: y
+		cv12: u
+		cv14: $ and ¢ */
+	font-feature-settings: "cv06", "cv07", "cv09", "cv10", "cv11", "cv12", "cv14";
 }
 
 @font-face {
-	font-family: "Courier Prime";
-	src: url("/src/assets/fonts/CourierPrime-Regular.ttf") format("truetype");
-	font-weight: normal;
+	font-family: "JetBrains Mono";
+	src: url("/src/assets/fonts/JetBrainsMono[v2.304].ttf") format("truetype");
 	font-style: normal;
 }
 
 @font-face {
-	font-family: "Courier Prime";
-	src: url("/src/assets/fonts/CourierPrime-Bold.ttf") format("truetype");
-	font-weight: bold;
-	font-style: normal;
-}
-
-@font-face {
-	font-family: "Courier Prime";
-	src: url("/src/assets/fonts/CourierPrime-Italic.ttf") format("truetype");
-	font-weight: normal;
-	font-style: italic;
-}
-
-@font-face {
-	font-family: "Courier Prime";
-	src: url("/src/assets/fonts/CourierPrime-BoldItalic.ttf") format("truetype");
-	font-weight: bold;
+	font-family: "JetBrains Mono";
+	src: url("/src/assets/fonts/JetBrainsMono-Italic[v2.304].ttf") format("truetype");
 	font-style: italic;
 }

@@ -5,6 +5,7 @@
 	"endOfLine": "lf",
 	"jsxSingleQuote": false,
 	"objectWrap": "preserve",
+	"printWidth": 120,
 	"quoteProps": "consistent",
 	"semi": false,
 	"singleAttributePerLine": true,
