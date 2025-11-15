@@ -1,10 +1,5 @@
 <script lang="ts">
-	import {
-		history,
-		historyKeymap,
-		insertTab,
-		standardKeymap,
-	} from "@codemirror/commands"
+	import {history, historyKeymap, insertTab, standardKeymap} from "@codemirror/commands"
 	import {drawSelection, EditorView, keymap} from "@codemirror/view"
 	import {Compartment} from "@codemirror/state"
 	import {onMount, onDestroy} from "svelte"
