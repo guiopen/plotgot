@@ -109,7 +109,7 @@
 		font-family: "JetBrains Mono";
 		color: var(--main-text-color);
 		line-height: 1;
-		margin-bottom: 0.1em;
+		margin-bottom: 0.4em;
 		padding: 0;
 	}
 </style>
