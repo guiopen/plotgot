@@ -106,10 +106,12 @@
 	}
 
 	:global(.cm-editor .cm-line) {
-		font-family: "JetBrains Mono";
+		font-family: "Recursive";
+		font-weight: 420;
 		color: var(--main-text-color);
 		line-height: 1;
 		margin-bottom: 0.4em;
 		padding: 0;
+		font-variation-settings: "MONO" 0.6;
 	}
 </style>

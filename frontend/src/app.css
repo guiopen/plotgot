@@ -17,14 +17,8 @@ body {
 	height: 100%;
 	font-synthesis: none;
 	font-variant-ligatures: none;
-	/* Characters modified by each font feature:
-	    cv06: m
-		cv07: w
-		cv10: r
-		cv11: y
-		cv14: $ and ¢
-		cv14: Q */
-	font-feature-settings: "cv06", "cv07", "cv10", "cv11", "cv14", "cv16";
+	/* ss02: single-storey "g", ss08: simplified "L" */
+	font-feature-settings: "ss02" 1, "ss08" 1;
 }
 
 @font-face {
@@ -37,4 +31,9 @@ body {
 	font-family: "JetBrains Mono";
 	src: url("/src/assets/fonts/JetBrainsMono-Italic[v2.304].ttf") format("truetype");
 	font-style: italic;
+}
+
+@font-face {
+	font-family: "Recursive";
+	src: url("/src/assets/fonts/Recursive_VF_1.085.woff2") format("woff2");
 }
