@@ -101,16 +101,15 @@
 	}
 
 	:global(.cm-editor .cm-content) {
-		/* 1px of padding is needed so we dont hide the cursor */
-		padding: 1px;
+		padding: 1px; /* 1px of padding is needed so we dont hide the cursor */
+		margin-top: -0.25em; /* A negative top margin is needed to compensate the line-height > 1.0 */
 	}
 
 	:global(.cm-editor .cm-line) {
 		font-family: "Recursive";
 		font-weight: 420;
 		color: var(--main-text-color);
-		line-height: 1;
-		margin-bottom: 0.4em;
+		line-height: 1.5;
 		padding: 0;
 		font-variation-settings: "MONO" 0.6;
 	}
