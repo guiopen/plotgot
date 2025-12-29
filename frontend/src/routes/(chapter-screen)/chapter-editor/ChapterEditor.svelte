@@ -3,7 +3,7 @@
 	import {drawSelection, EditorView, keymap} from "@codemirror/view"
 	import {Compartment} from "@codemirror/state"
 	import {onMount, onDestroy} from "svelte"
-	import {markdownLanguage} from "@codemirror/lang-markdown"
+	import {markdown, markdownLanguage} from "@codemirror/lang-markdown"
 	import {syntaxHighlighting} from "@codemirror/language"
 	import {searchKeymap} from "@codemirror/search"
 	import clamp from "$lib/utils/clamp"
@@ -55,7 +55,13 @@
 				syntaxHighlighting(markdownHighlightStyle),
 				drawSelection(),
 				history(),
-				markdownLanguage,
+				markdown({
+					base: markdownLanguage,
+					extensions: [{remove: ["IndentedCode"]}],
+					addKeymap: false,
+					completeHTMLTags: false,
+					pasteURLAsLink: false,
+				}),
 				EditorView.lineWrapping,
 				fontSizeCompartment.of(fontSizeTheme(fontSize)),
 				keymap.of([

@@ -56,7 +56,7 @@ const markdownHighlightStyle = HighlightStyle.define([
 	{
 		// > TEXT HERE
 		tag: tags.quote,
-		// TODO
+		// TODO: maybe we could use the "casual" feature from the font
 	},
 	{
 		// [TEXT HERE](url)
