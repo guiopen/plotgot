@@ -6,7 +6,7 @@
 	import {syntaxHighlighting} from "@codemirror/language"
 	import {searchKeymap} from "@codemirror/search"
 	import clamp from "$lib/utils/clamp"
-	import markdownHighlightStyle, {plotgotMarkdown} from "./markdownConfiguration"
+	import {highlightStyle, plotgotMarkdown} from "./markdownConfiguration"
 
 	const MIN_FONT_SIZE = 12
 	const MAX_FONT_SIZE = 48
@@ -51,7 +51,7 @@
 		editorView = new EditorView({
 			parent: editorContainer,
 			extensions: [
-				syntaxHighlighting(markdownHighlightStyle),
+				syntaxHighlighting(highlightStyle),
 				drawSelection(),
 				history(),
 				plotgotMarkdown,

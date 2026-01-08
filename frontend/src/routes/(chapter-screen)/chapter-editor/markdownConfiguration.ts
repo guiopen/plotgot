@@ -27,7 +27,7 @@ export const plotgotMarkdown = markdown({
 	pasteURLAsLink: false,
 })
 
-const markdownHighlightStyle = HighlightStyle.define([
+export const highlightStyle = HighlightStyle.define([
 	{
 		// # TEXT HERE
 		tag: tags.heading1,
@@ -86,7 +86,7 @@ const markdownHighlightStyle = HighlightStyle.define([
 	},
 	{
 		// - TEXT HERE
-    tag: tags.list,
+		tag: tags.list,
 		// TODO
 	},
 	{
@@ -118,5 +118,3 @@ const markdownHighlightStyle = HighlightStyle.define([
 		opacity: "0.5",
 	},
 ])
-
-export default markdownHighlightStyle
