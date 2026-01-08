@@ -1,5 +1,31 @@
 import {tags} from "@lezer/highlight"
 import {HighlightStyle} from "@codemirror/language"
+import {commonmarkLanguage, markdown} from "@codemirror/lang-markdown"
+import {Strikethrough} from "@lezer/markdown"
+
+export const plotgotMarkdown = markdown({
+	base: commonmarkLanguage,
+	extensions: [
+		Strikethrough,
+		{
+			remove: [
+				"IndentedCode",
+				"FencedCode",
+				"InlineCode",
+				"HardBreak",
+				"HTMLBlock",
+				"HTMLTag",
+				"Entity",
+				"Link",
+				"LinkReference",
+				"SetextHeading",
+			],
+		},
+	],
+	addKeymap: false,
+	completeHTMLTags: false,
+	pasteURLAsLink: false,
+})
 
 const markdownHighlightStyle = HighlightStyle.define([
 	{
@@ -59,13 +85,23 @@ const markdownHighlightStyle = HighlightStyle.define([
 		// TODO: maybe we could use the "casual" feature from the font
 	},
 	{
-		// [TEXT HERE](url)
+		// - TEXT HERE
+    tag: tags.list,
+		// TODO
+	},
+	{
+		// ![TEXT HERE](url)
 		tag: tags.link,
 		// TODO
 	},
 	{
-		// `TEXT HERE`
-		tag: tags.monospace,
+		// ![alt](URL HERE)
+		tag: tags.url,
+		// TODO
+	},
+	{
+		// ![alt](url "TEXT HERE")
+		tag: tags.string,
 		// TODO
 	},
 	{
@@ -78,7 +114,7 @@ const markdownHighlightStyle = HighlightStyle.define([
 	},
 	{
 		// markdown features like *_*, **_** or # _
-		tag: tags.meta,
+		tag: tags.processingInstruction,
 		opacity: "0.5",
 	},
 ])

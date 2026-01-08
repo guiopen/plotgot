@@ -3,11 +3,10 @@
 	import {drawSelection, EditorView, keymap} from "@codemirror/view"
 	import {Compartment} from "@codemirror/state"
 	import {onMount, onDestroy} from "svelte"
-	import {markdown, markdownLanguage} from "@codemirror/lang-markdown"
 	import {syntaxHighlighting} from "@codemirror/language"
 	import {searchKeymap} from "@codemirror/search"
 	import clamp from "$lib/utils/clamp"
-	import markdownHighlightStyle from "./markdownHighlightStyle"
+	import markdownHighlightStyle, {plotgotMarkdown} from "./markdownHighlightStyle"
 
 	const MIN_FONT_SIZE = 12
 	const MAX_FONT_SIZE = 48
@@ -55,13 +54,7 @@
 				syntaxHighlighting(markdownHighlightStyle),
 				drawSelection(),
 				history(),
-				markdown({
-					base: markdownLanguage,
-					extensions: [{remove: ["IndentedCode"]}],
-					addKeymap: false,
-					completeHTMLTags: false,
-					pasteURLAsLink: false,
-				}),
+				plotgotMarkdown,
 				EditorView.lineWrapping,
 				fontSizeCompartment.of(fontSizeTheme(fontSize)),
 				keymap.of([
@@ -107,7 +100,8 @@
 	}
 
 	:global(.cm-editor .cm-content) {
-		padding: 1px; /* 1px of padding is needed so we dont hide the cursor */
+		padding: 0px;
+		padding-left: 1px; /* some left padding is needed so we dont partially  hide the cursor at the start of a newline */
 		margin-top: -0.25em; /* A negative top margin is needed to compensate the line-height > 1.0 */
 	}
 
