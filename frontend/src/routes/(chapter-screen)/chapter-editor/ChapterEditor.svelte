@@ -6,7 +6,7 @@
 	import {syntaxHighlighting} from "@codemirror/language"
 	import {searchKeymap} from "@codemirror/search"
 	import clamp from "$lib/utils/clamp"
-	import markdownHighlightStyle, {plotgotMarkdown} from "./markdownHighlightStyle"
+	import markdownHighlightStyle, {plotgotMarkdown} from "./markdownConfiguration"
 
 	const MIN_FONT_SIZE = 12
 	const MAX_FONT_SIZE = 48
