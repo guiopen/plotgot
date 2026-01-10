@@ -15,6 +15,8 @@ export const plotgotMarkdown = markdown({
 				"HardBreak",
 				"HTMLBlock",
 				"HTMLTag",
+				"BulletList",
+				"OrderedList",
 				"Entity",
 				"Link",
 				"LinkReference",
@@ -83,11 +85,6 @@ export const highlightStyle = HighlightStyle.define([
 		// > TEXT HERE
 		tag: tags.quote,
 		// TODO: maybe we could use the "casual" feature from the font
-	},
-	{
-		// - TEXT HERE
-		tag: tags.list,
-		// TODO
 	},
 	{
 		// ![TEXT HERE](url)
