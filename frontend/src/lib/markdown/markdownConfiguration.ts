@@ -77,7 +77,7 @@ export const highlightStyle = HighlightStyle.define([
 		// *TEXT*
 		tag: tags.emphasis,
 		fontStyle: "italic",
-		// TODO: italic dont work with recursive font
+		// TODO: italic doesn't work with recursive font
 	},
 	{
 		// ~~TEXT~~
