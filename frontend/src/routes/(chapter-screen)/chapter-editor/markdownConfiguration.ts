@@ -2,11 +2,13 @@ import {tags} from "@lezer/highlight"
 import {HighlightStyle} from "@codemirror/language"
 import {commonmarkLanguage, markdown} from "@codemirror/lang-markdown"
 import {Strikethrough} from "@lezer/markdown"
+import {Underline, underlineTag} from "./markdownExtensions"
 
 export const plotgotMarkdown = markdown({
 	base: commonmarkLanguage,
 	extensions: [
 		Strikethrough,
+		Underline,
 		{
 			remove: [
 				"IndentedCode",
@@ -31,73 +33,79 @@ export const plotgotMarkdown = markdown({
 
 export const highlightStyle = HighlightStyle.define([
 	{
-		// # TEXT HERE
+		// # TEXT
 		tag: tags.heading1,
 		fontWeight: "bold",
 		fontSize: "2.2em",
 	},
 	{
-		// ## TEXT HERE
+		// ## TEXT
 		tag: tags.heading2,
 		fontWeight: "bold",
 		fontSize: "2.0em",
 	},
 	{
-		// ### TEXT HERE
+		// ### TEXT
 		tag: tags.heading3,
 		fontWeight: "bold",
 		fontSize: "1.8em",
 	},
 	{
-		// #### TEXT HERE
+		// #### TEXT
 		tag: tags.heading4,
 		fontWeight: "bold",
 		fontSize: "1.6em",
 	},
 	{
-		// ##### TEXT HERE
+		// ##### TEXT
 		tag: tags.heading5,
 		fontWeight: "bold",
 		fontSize: "1.4em",
 	},
 	{
-		// ###### TEXT HERE
+		// ###### TEXT
 		tag: tags.heading6,
 		fontWeight: "bold",
 		fontSize: "1.2em",
 	},
 	{
-		// **TEXT HERE**
+		// **TEXT**
 		tag: tags.strong,
 		fontWeight: "bold",
 	},
 	{
-		// *TEXT HERE*
+		// *TEXT*
 		tag: tags.emphasis,
 		fontStyle: "italic",
+		// TODO: italic dont work with recursive font
 	},
 	{
-		// ~~TEXT HERE~~
+		// ~~TEXT~~
 		tag: tags.strikethrough,
 		textDecoration: "line-through",
 	},
 	{
-		// > TEXT HERE
+		// __TEXT__
+		tag: underlineTag,
+		textDecoration: "underline",
+	},
+	{
+		// > TEXT
 		tag: tags.quote,
 		// TODO: maybe we could use the "casual" feature from the font
 	},
 	{
-		// ![TEXT HERE](url)
+		// ![TEXT](url)
 		tag: tags.link,
 		// TODO
 	},
 	{
-		// ![alt](URL HERE)
+		// ![alt](TEXT)
 		tag: tags.url,
 		// TODO
 	},
 	{
-		// ![alt](url "TEXT HERE")
+		// ![alt](url "TEXT")
 		tag: tags.string,
 		// TODO
 	},
@@ -110,7 +118,7 @@ export const highlightStyle = HighlightStyle.define([
 		opacity: "0.5",
 	},
 	{
-		// markdown features like *_*, **_** or # _
+		// marks like *TEXT*, **TEXT** or # TEXT
 		tag: tags.processingInstruction,
 		opacity: "0.5",
 	},
