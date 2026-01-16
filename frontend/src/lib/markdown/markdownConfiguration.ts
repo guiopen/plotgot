@@ -36,37 +36,37 @@ export const highlightStyle = HighlightStyle.define([
 		// # TEXT
 		tag: tags.heading1,
 		fontWeight: "bold",
-		fontSize: "2.2em",
+		fontSize: "1.6em",
 	},
 	{
 		// ## TEXT
 		tag: tags.heading2,
 		fontWeight: "bold",
-		fontSize: "2.0em",
+		fontSize: "1.5em",
 	},
 	{
 		// ### TEXT
 		tag: tags.heading3,
 		fontWeight: "bold",
-		fontSize: "1.8em",
+		fontSize: "1.4em",
 	},
 	{
 		// #### TEXT
 		tag: tags.heading4,
 		fontWeight: "bold",
-		fontSize: "1.6em",
+		fontSize: "1.3em",
 	},
 	{
 		// ##### TEXT
 		tag: tags.heading5,
 		fontWeight: "bold",
-		fontSize: "1.4em",
+		fontSize: "1.2em",
 	},
 	{
 		// ###### TEXT
 		tag: tags.heading6,
 		fontWeight: "bold",
-		fontSize: "1.2em",
+		fontSize: "1.1em",
 	},
 	{
 		// **TEXT**
@@ -77,7 +77,6 @@ export const highlightStyle = HighlightStyle.define([
 		// *TEXT*
 		tag: tags.emphasis,
 		fontStyle: "italic",
-		// TODO: italic doesn't work with recursive font
 	},
 	{
 		// ~~TEXT~~
@@ -92,7 +91,7 @@ export const highlightStyle = HighlightStyle.define([
 	{
 		// > TEXT
 		tag: tags.quote,
-		// TODO: maybe we could use the "casual" feature from the font
+		// TODO
 	},
 	{
 		// ![TEXT](url)
@@ -114,6 +113,7 @@ export const highlightStyle = HighlightStyle.define([
 		tag: tags.contentSeparator,
 		fontSize: "1.2em",
 		fontWeight: "bold",
+		lineHeight: "3",
 		letterSpacing: "0.4em",
 		opacity: "0.5",
 	},

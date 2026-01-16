@@ -106,11 +106,10 @@
 	}
 
 	:global(.cm-editor .cm-line) {
-		font-family: "Recursive";
-		font-weight: 420;
+		font-family: "Plotfont";
 		color: var(--main-text-color);
 		line-height: 1.5;
+		letter-spacing: -0.03em;
 		padding: 0;
-		font-variation-settings: "MONO" 0.6;
 	}
 </style>

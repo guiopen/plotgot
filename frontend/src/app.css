@@ -17,23 +17,32 @@ body {
 	height: 100%;
 	font-synthesis: none;
 	font-variant-ligatures: none;
-	/* ss02: single-storey "g", ss08: simplified "L" */
-	font-feature-settings: "ss02" 1, "ss08" 1;
 }
 
 @font-face {
-	font-family: "JetBrains Mono";
-	src: url("/src/assets/fonts/JetBrainsMono[v2.304].ttf") format("truetype");
+	font-family: "Plotfont";
+	src: url("/src/assets/fonts/Plotfont-Regular.ttf") format("truetype");
 	font-style: normal;
+	font-weight: normal;
 }
 
 @font-face {
-	font-family: "JetBrains Mono";
-	src: url("/src/assets/fonts/JetBrainsMono-Italic[v2.304].ttf") format("truetype");
+	font-family: "Plotfont";
+	src: url("/src/assets/fonts/Plotfont-Italic.ttf") format("truetype");
 	font-style: italic;
+	font-weight: normal;
 }
 
 @font-face {
-	font-family: "Recursive";
-	src: url("/src/assets/fonts/Recursive_VF_1.085.woff2") format("woff2");
+	font-family: "Plotfont";
+	src: url("/src/assets/fonts/Plotfont-Bold.ttf") format("truetype");
+	font-style: normal;
+	font-weight: bold;
+}
+
+@font-face {
+	font-family: "Plotfont";
+	src: url("/src/assets/fonts/Plotfont-BoldItalic.ttf") format("truetype");
+	font-style: italic;
+	font-weight: bold;
 }
