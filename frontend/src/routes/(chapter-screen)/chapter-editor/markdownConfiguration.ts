@@ -2,13 +2,11 @@ import {tags} from "@lezer/highlight"
 import {HighlightStyle} from "@codemirror/language"
 import {commonmarkLanguage, markdown} from "@codemirror/lang-markdown"
 import {Strikethrough} from "@lezer/markdown"
-import {Underline, underlineTag} from "./markdownExtensions"
 
 export const plotgotMarkdown = markdown({
 	base: commonmarkLanguage,
 	extensions: [
 		Strikethrough,
-		Underline,
 		{
 			remove: [
 				"IndentedCode",
@@ -69,24 +67,19 @@ export const highlightStyle = HighlightStyle.define([
 		fontSize: "1.1em",
 	},
 	{
-		// **TEXT**
-		tag: tags.strong,
-		fontWeight: "bold",
-	},
-	{
-		// *TEXT*
+		// *TEXT* or _TEXT_
 		tag: tags.emphasis,
 		fontStyle: "italic",
+	},
+	{
+		// **TEXT** or __TEXT__
+		tag: tags.strong,
+		fontWeight: "bold",
 	},
 	{
 		// ~~TEXT~~
 		tag: tags.strikethrough,
 		textDecoration: "line-through",
-	},
-	{
-		// __TEXT__
-		tag: underlineTag,
-		textDecoration: "underline",
 	},
 	{
 		// > TEXT
