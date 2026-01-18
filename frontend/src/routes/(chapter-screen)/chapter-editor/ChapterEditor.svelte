@@ -95,6 +95,10 @@
 		outline: none;
 	}
 
+	.editorContainer :global(.cm-editor .cm-selectionLayer .cm-selectionBackground) {
+		background-color: var(--selection-color);
+	}
+
 	:global(.cm-editor .cm-cursor) {
 		border-left-width: 2px;
 	}
