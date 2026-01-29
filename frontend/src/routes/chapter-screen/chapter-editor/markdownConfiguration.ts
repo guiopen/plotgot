@@ -20,6 +20,7 @@ export const plotgotMarkdown = markdown({
 				"Entity",
 				"Link",
 				"LinkReference",
+				"Image",
 				"SetextHeading",
 			],
 		},
@@ -84,21 +85,6 @@ export const highlightStyle = HighlightStyle.define([
 	{
 		// > TEXT
 		tag: tags.quote,
-		// TODO
-	},
-	{
-		// ![TEXT](url)
-		tag: tags.link,
-		// TODO
-	},
-	{
-		// ![alt](TEXT)
-		tag: tags.url,
-		// TODO
-	},
-	{
-		// ![alt](url "TEXT")
-		tag: tags.string,
 		// TODO
 	},
 	{
