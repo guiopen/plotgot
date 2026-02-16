@@ -26,6 +26,46 @@ func getStoriesPath() string {
 	return filepath.Join(getDataPath(), "stories")
 }
 
+func loadStoryMetadata(id string) (*StoryMetadata, error) {
+	if id == "" {
+		return nil, errors.New("empty id")
+	}
+
+	metadataPath := filepath.Join(getStoriesPath(), id, MetadataFileName)
+	data, err := os.ReadFile(metadataPath)
+	if err != nil {
+		return nil, err
+	}
+
+	var storyMeta StoryMetadata
+	if err := json.Unmarshal(data, &storyMeta); err != nil {
+		return nil, err
+	}
+
+	return &storyMeta, nil
+}
+
+func saveStoryMetadata(id string, storyMeta *StoryMetadata) error {
+	if id == "" {
+		return errors.New("empty id")
+	}
+	if storyMeta == nil {
+		return errors.New("missing metadata")
+	}
+
+	updatedData, err := json.MarshalIndent(storyMeta, "", "\t")
+	if err != nil {
+		return err
+	}
+
+	metadataPath := filepath.Join(getStoriesPath(), id, MetadataFileName)
+	if err = WriteFileAtomic(metadataPath, updatedData); err != nil {
+		return err
+	}
+
+	return nil
+}
+
 func (a *App) CreateStory(title string, description string) (string, error) {
 	metadata := StoryMetadata{
 		Title:       title,
@@ -76,26 +116,14 @@ func (a *App) ListStories() ([]StoryListItem, error) {
 		}
 
 		storyID := entry.Name()
-		metadataPath := filepath.Join(storiesPath, storyID, MetadataFileName)
-
-		// in the future we should treat this error someway
-		// maybe using .bak files, maybe acumulatting and returning to the frontend
-		data, err := os.ReadFile(metadataPath)
+		storyMeta, err := loadStoryMetadata(storyID)
 		if err != nil {
-			continue
-		}
-
-		var partialStoryMeta struct {
-			Title string `json:"title"`
-		}
-		// this too
-		if err := json.Unmarshal(data, &partialStoryMeta); err != nil {
-			continue
+			return nil, err
 		}
 
 		item := StoryListItem{
 			ID:    storyID,
-			Title: partialStoryMeta.Title,
+			Title: storyMeta.Title,
 		}
 
 		resultList = append(resultList, item)
@@ -104,7 +132,14 @@ func (a *App) ListStories() ([]StoryListItem, error) {
 	return resultList, nil
 }
 
-func (a *App) UpdateStoryDetails(id string, title *string, description *string) error {
-	// TODO
-	return nil
+func (a *App) UpdateStoryDetails(id string, title string, description string) error {
+	storyMeta, err := loadStoryMetadata(id)
+	if err != nil {
+		return err
+	}
+
+	storyMeta.Title = title
+	storyMeta.Description = description
+
+	return saveStoryMetadata(id, storyMeta)
 }

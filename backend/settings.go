@@ -15,7 +15,7 @@ func getSettingsPath() string {
 	return filepath.Join(dir, AppName)
 }
 
-func (a *App) GetSettings() string {
+func (a *App) LoadSettings() string {
 	path := filepath.Join(getSettingsPath(), SettingsFileName)
 	content, _ := os.ReadFile(path)
 	return string(content)
