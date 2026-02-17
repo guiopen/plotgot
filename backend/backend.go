@@ -41,7 +41,7 @@ func WriteFileAtomic(filename string, data []byte) error {
 	defer func() {
 		if !done {
 			tempFile.Close()
-			os.Remove(tempFilename)	
+			os.Remove(tempFilename)
 		}
 	}()
 
