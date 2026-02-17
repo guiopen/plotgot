@@ -30,27 +30,30 @@ func WriteFileAtomic(filename string, data []byte) error {
 		return err
 	}
 
-	tempFilename := filename + ".tmp"
-
-	file, err := os.OpenFile(tempFilename, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0600)
+	tempFile, err := os.CreateTemp(dir, filepath.Base(filename)+".*.tmp")
 	if err != nil {
 		return err
 	}
 
+	tempFilename := tempFile.Name()
+
+	done := false
 	defer func() {
-		file.Close()
-		os.Remove(tempFilename)
+		if !done {
+			tempFile.Close()
+			os.Remove(tempFilename)	
+		}
 	}()
 
-	if _, err := file.Write(data); err != nil {
+	if _, err := tempFile.Write(data); err != nil {
 		return err
 	}
 
-	if err := file.Sync(); err != nil {
+	if err := tempFile.Sync(); err != nil {
 		return err
 	}
 
-	if err := file.Close(); err != nil {
+	if err := tempFile.Close(); err != nil {
 		return err
 	}
 
@@ -58,6 +61,7 @@ func WriteFileAtomic(filename string, data []byte) error {
 		return err
 	}
 
+	done = true
 	return nil
 }
 
