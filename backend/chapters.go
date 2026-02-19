@@ -25,7 +25,7 @@ func (a *App) CreateChapter(title string, storyID string) (chapterID string, err
 	chapterID = "chapter-" + uuid.NewString() + ".md"
 	chapterPath := filepath.Join(getStoriesPath(), storyID, chapterID)
 
-	if err := WriteFileAtomic(chapterPath, nil); err != nil {
+	if err = WriteFileAtomic(chapterPath, nil); err != nil {
 		return "", err
 	}
 
@@ -38,6 +38,10 @@ func (a *App) CreateChapter(title string, storyID string) (chapterID string, err
 		}
 	}()
 
+	mutex := getMetadataMutex(storyID)
+	mutex.Lock()
+	defer mutex.Unlock()
+
 	storyMeta, err := loadStoryMetadata(storyID)
 	if err != nil {
 		return "", err
@@ -49,7 +53,7 @@ func (a *App) CreateChapter(title string, storyID string) (chapterID string, err
 	}
 	storyMeta.Chapters = append(storyMeta.Chapters, chapter)
 
-	if err := saveStoryMetadata(storyID, storyMeta); err != nil {
+	if err = saveStoryMetadata(storyID, storyMeta); err != nil {
 		return "", err
 	}
 

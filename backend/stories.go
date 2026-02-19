@@ -3,13 +3,17 @@ package backend
 import (
 	"encoding/json"
 	"errors"
+	"hash/crc32"
 	"os"
 	"path/filepath"
+	"sync"
 
 	"github.com/google/uuid"
 )
 
 const MetadataFileName = "metadata.json"
+
+var metadataLocks [8]sync.Mutex
 
 type StoryListItem struct {
 	ID    string `json:"id"`
@@ -66,6 +70,12 @@ func saveStoryMetadata(id string, storyMeta *StoryMetadata) error {
 	return nil
 }
 
+func getMetadataMutex(id string) *sync.Mutex {
+	hash := crc32.ChecksumIEEE([]byte(id))
+	index := int(hash % uint32(len(metadataLocks)))
+	return &metadataLocks[index]
+}
+
 func (a *App) CreateStory(title string, description string) (string, error) {
 	metadata := StoryMetadata{
 		Title:       title,
@@ -92,6 +102,10 @@ func (a *App) DeleteStory(id string) error {
 	if id == "" {
 		return errors.New("empty id")
 	}
+
+	mutex := getMetadataMutex(id)
+	mutex.Lock()
+	defer mutex.Unlock()
 
 	storyPath := filepath.Join(getStoriesPath(), id)
 	return os.RemoveAll(storyPath)
@@ -133,6 +147,10 @@ func (a *App) ListStories() ([]StoryListItem, error) {
 }
 
 func (a *App) UpdateStoryDetails(id string, title string, description string) error {
+	mutex := getMetadataMutex(id)
+	mutex.Lock()
+	defer mutex.Unlock()
+
 	storyMeta, err := loadStoryMetadata(id)
 	if err != nil {
 		return err
