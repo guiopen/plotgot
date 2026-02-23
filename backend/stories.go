@@ -26,8 +26,12 @@ type StoryMetadata struct {
 	Chapters    []ChapterListItem `json:"chapters"`
 }
 
-func getStoriesPath() string {
-	return filepath.Join(getDataPath(), "stories")
+func getStoriesPath() (string, error) {
+	dataPath, err := getDataPath()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(dataPath, "stories"), nil
 }
 
 func loadStoryMetadata(id string) (*StoryMetadata, error) {
@@ -35,7 +39,11 @@ func loadStoryMetadata(id string) (*StoryMetadata, error) {
 		return nil, errors.New("empty id")
 	}
 
-	metadataPath := filepath.Join(getStoriesPath(), id, MetadataFileName)
+	storiesPath, err := getStoriesPath()
+	if err != nil {
+		return nil, err
+	}
+	metadataPath := filepath.Join(storiesPath, id, MetadataFileName)
 	data, err := os.ReadFile(metadataPath)
 	if err != nil {
 		return nil, err
@@ -62,7 +70,11 @@ func saveStoryMetadata(id string, storyMeta *StoryMetadata) error {
 		return err
 	}
 
-	metadataPath := filepath.Join(getStoriesPath(), id, MetadataFileName)
+	storiesPath, err := getStoriesPath()
+	if err != nil {
+		return err
+	}
+	metadataPath := filepath.Join(storiesPath, id, MetadataFileName)
 	if err = WriteFileAtomic(metadataPath, updatedData); err != nil {
 		return err
 	}
@@ -89,7 +101,11 @@ func (a *App) CreateStory(title string, description string) (string, error) {
 	}
 
 	storyID := "story-" + uuid.NewString()
-	metadataPath := filepath.Join(getStoriesPath(), storyID, MetadataFileName)
+	storiesPath, err := getStoriesPath()
+	if err != nil {
+		return "", err
+	}
+	metadataPath := filepath.Join(storiesPath, storyID, MetadataFileName)
 
 	if err := WriteFileAtomic(metadataPath, data); err != nil {
 		return "", err
@@ -107,12 +123,19 @@ func (a *App) DeleteStory(id string) error {
 	mutex.Lock()
 	defer mutex.Unlock()
 
-	storyPath := filepath.Join(getStoriesPath(), id)
+	storiesPath, err := getStoriesPath()
+	if err != nil {
+		return err
+	}
+	storyPath := filepath.Join(storiesPath, id)
 	return os.RemoveAll(storyPath)
 }
 
 func (a *App) ListStories() ([]StoryListItem, error) {
-	storiesPath := getStoriesPath()
+	storiesPath, err := getStoriesPath()
+	if err != nil {
+		return nil, err
+	}
 
 	entries, err := os.ReadDir(storiesPath)
 	if err != nil {

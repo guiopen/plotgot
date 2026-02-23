@@ -15,13 +15,16 @@ func getSettingsPath() string {
 	return filepath.Join(dir, AppName)
 }
 
-func (a *App) LoadSettings() string {
+func (a *App) LoadSettings() (string, error) {
 	path := filepath.Join(getSettingsPath(), SettingsFileName)
-	content, _ := os.ReadFile(path)
-	return string(content)
+	content, err := os.ReadFile(path)
+	if err != nil {
+		return "", err
+	}
+	return string(content), nil
 }
 
-func (a *App) SaveSettings(data string) {
+func (a *App) SaveSettings(data string) error {
 	path := getSettingsPath()
-	_ = WriteFileAtomic(filepath.Join(path, SettingsFileName), []byte(data))
+	return WriteFileAtomic(filepath.Join(path, SettingsFileName), []byte(data))
 }

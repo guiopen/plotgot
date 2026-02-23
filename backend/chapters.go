@@ -22,8 +22,13 @@ func (a *App) CreateChapter(title string, storyID string) (chapterID string, err
 		return "", errors.New("empty story id")
 	}
 
+	storiesPath, err := getStoriesPath()
+	if err != nil {
+		return "", err
+	}
+
 	chapterID = "chapter-" + uuid.NewString() + ".md"
-	chapterPath := filepath.Join(getStoriesPath(), storyID, chapterID)
+	chapterPath := filepath.Join(storiesPath, storyID, chapterID)
 
 	if err = WriteFileAtomic(chapterPath, nil); err != nil {
 		return "", err

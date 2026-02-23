@@ -65,25 +65,29 @@ func WriteFileAtomic(filename string, data []byte) error {
 	return nil
 }
 
-func getDataPath() string {
+func getDataPath() (string, error) {
+	var dir string
+	var err error
+
 	switch runtime.GOOS {
 	case "linux":
-		// /home/<user>/.local/share/plotgot
-		dir, _ := os.UserHomeDir()
-		return filepath.Join(dir, ".local", "share", AppName)
+		dir = os.Getenv("XDG_DATA_HOME")
+		if dir == "" {
+			dir, err = os.UserHomeDir()
+			dir = filepath.Join(dir, ".local", "share")
+		}
 
 	case "windows":
-		// C:\Users\<user>\AppData\Local\plotgot
-		dir, _ := os.UserCacheDir()
-		return filepath.Join(dir, AppName)
+		dir, err = os.UserCacheDir()
 
-	case "darwin":
-		// /Users/<user>/Library/Application Support/plotgot
-		dir, _ := os.UserConfigDir()
-		return filepath.Join(dir, AppName)
-
-	default:
-		dir, _ := os.UserConfigDir()
-		return filepath.Join(dir, AppName)
+	default: // Primarily for macOS but also acting as a fallback
+		dir, err = os.UserConfigDir()
 	}
+
+	if err != nil {
+		return "", err
+	}
+
+	dataPath := filepath.Join(dir, AppName)
+	return dataPath, nil
 }
