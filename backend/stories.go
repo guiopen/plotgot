@@ -36,7 +36,7 @@ func getStoriesPath() (string, error) {
 
 func loadStoryMetadata(storyID string) (*StoryMetadata, error) {
 	if storyID == "" {
-		return nil, errors.New("empty id")
+		return nil, errors.New("Empty ID")
 	}
 
 	storiesPath, err := getStoriesPath()
@@ -49,23 +49,23 @@ func loadStoryMetadata(storyID string) (*StoryMetadata, error) {
 		return nil, err
 	}
 
-	var storyMeta StoryMetadata
-	if err := json.Unmarshal(data, &storyMeta); err != nil {
+	var storyMetadata StoryMetadata
+	if err := json.Unmarshal(data, &storyMetadata); err != nil {
 		return nil, err
 	}
 
-	return &storyMeta, nil
+	return &storyMetadata, nil
 }
 
-func saveStoryMetadata(storyID string, storyMeta *StoryMetadata) error {
+func saveStoryMetadata(storyID string, storyMetadata *StoryMetadata) error {
 	if storyID == "" {
-		return errors.New("empty id")
+		return errors.New("Empty ID")
 	}
-	if storyMeta == nil {
-		return errors.New("missing metadata")
+	if storyMetadata == nil {
+		return errors.New("Missing metadata")
 	}
 
-	updatedData, err := json.MarshalIndent(storyMeta, "", "\t")
+	updatedData, err := json.MarshalIndent(storyMetadata, "", "\t")
 	if err != nil {
 		return err
 	}
@@ -116,7 +116,7 @@ func (a *App) CreateStory(title string, description string) (string, error) {
 
 func (a *App) DeleteStory(storyID string) error {
 	if storyID == "" {
-		return errors.New("empty id")
+		return errors.New("Empty ID")
 	}
 
 	mutex := getMetadataMutex(storyID)
@@ -153,14 +153,14 @@ func (a *App) ListStories() ([]StoryListItem, error) {
 		}
 
 		storyID := entry.Name()
-		storyMeta, err := loadStoryMetadata(storyID)
+		storyMetadata, err := loadStoryMetadata(storyID)
 		if err != nil {
 			return nil, err
 		}
 
 		item := StoryListItem{
 			ID:    storyID,
-			Title: storyMeta.Title,
+			Title: storyMetadata.Title,
 		}
 
 		resultList = append(resultList, item)
@@ -174,13 +174,13 @@ func (a *App) UpdateStoryDetails(storyID string, title string, description strin
 	mutex.Lock()
 	defer mutex.Unlock()
 
-	storyMeta, err := loadStoryMetadata(storyID)
+	storyMetadata, err := loadStoryMetadata(storyID)
 	if err != nil {
 		return err
 	}
 
-	storyMeta.Title = title
-	storyMeta.Description = description
+	storyMetadata.Title = title
+	storyMetadata.Description = description
 
-	return saveStoryMetadata(storyID, storyMeta)
+	return saveStoryMetadata(storyID, storyMetadata)
 }
