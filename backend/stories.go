@@ -34,8 +34,8 @@ func getStoriesPath() (string, error) {
 	return filepath.Join(dataPath, "stories"), nil
 }
 
-func loadStoryMetadata(id string) (*StoryMetadata, error) {
-	if id == "" {
+func loadStoryMetadata(storyID string) (*StoryMetadata, error) {
+	if storyID == "" {
 		return nil, errors.New("empty id")
 	}
 
@@ -43,7 +43,7 @@ func loadStoryMetadata(id string) (*StoryMetadata, error) {
 	if err != nil {
 		return nil, err
 	}
-	metadataPath := filepath.Join(storiesPath, id, MetadataFileName)
+	metadataPath := filepath.Join(storiesPath, storyID, MetadataFileName)
 	data, err := os.ReadFile(metadataPath)
 	if err != nil {
 		return nil, err
@@ -57,8 +57,8 @@ func loadStoryMetadata(id string) (*StoryMetadata, error) {
 	return &storyMeta, nil
 }
 
-func saveStoryMetadata(id string, storyMeta *StoryMetadata) error {
-	if id == "" {
+func saveStoryMetadata(storyID string, storyMeta *StoryMetadata) error {
+	if storyID == "" {
 		return errors.New("empty id")
 	}
 	if storyMeta == nil {
@@ -74,7 +74,7 @@ func saveStoryMetadata(id string, storyMeta *StoryMetadata) error {
 	if err != nil {
 		return err
 	}
-	metadataPath := filepath.Join(storiesPath, id, MetadataFileName)
+	metadataPath := filepath.Join(storiesPath, storyID, MetadataFileName)
 	if err = WriteFileAtomic(metadataPath, updatedData); err != nil {
 		return err
 	}
@@ -82,8 +82,8 @@ func saveStoryMetadata(id string, storyMeta *StoryMetadata) error {
 	return nil
 }
 
-func getMetadataMutex(id string) *sync.Mutex {
-	hash := crc32.ChecksumIEEE([]byte(id))
+func getMetadataMutex(storyID string) *sync.Mutex {
+	hash := crc32.ChecksumIEEE([]byte(storyID))
 	index := int(hash % uint32(len(metadataLocks)))
 	return &metadataLocks[index]
 }
@@ -114,12 +114,12 @@ func (a *App) CreateStory(title string, description string) (string, error) {
 	return storyID, nil
 }
 
-func (a *App) DeleteStory(id string) error {
-	if id == "" {
+func (a *App) DeleteStory(storyID string) error {
+	if storyID == "" {
 		return errors.New("empty id")
 	}
 
-	mutex := getMetadataMutex(id)
+	mutex := getMetadataMutex(storyID)
 	mutex.Lock()
 	defer mutex.Unlock()
 
@@ -127,7 +127,7 @@ func (a *App) DeleteStory(id string) error {
 	if err != nil {
 		return err
 	}
-	storyPath := filepath.Join(storiesPath, id)
+	storyPath := filepath.Join(storiesPath, storyID)
 	return os.RemoveAll(storyPath)
 }
 
@@ -169,12 +169,12 @@ func (a *App) ListStories() ([]StoryListItem, error) {
 	return resultList, nil
 }
 
-func (a *App) UpdateStoryDetails(id string, title string, description string) error {
-	mutex := getMetadataMutex(id)
+func (a *App) UpdateStoryDetails(storyID string, title string, description string) error {
+	mutex := getMetadataMutex(storyID)
 	mutex.Lock()
 	defer mutex.Unlock()
 
-	storyMeta, err := loadStoryMetadata(id)
+	storyMeta, err := loadStoryMetadata(storyID)
 	if err != nil {
 		return err
 	}
@@ -182,5 +182,5 @@ func (a *App) UpdateStoryDetails(id string, title string, description string) er
 	storyMeta.Title = title
 	storyMeta.Description = description
 
-	return saveStoryMetadata(id, storyMeta)
+	return saveStoryMetadata(storyID, storyMeta)
 }
