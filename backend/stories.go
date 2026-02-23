@@ -75,7 +75,7 @@ func saveStoryMetadata(storyID string, storyMeta *StoryMetadata) error {
 		return err
 	}
 	metadataPath := filepath.Join(storiesPath, storyID, MetadataFileName)
-	if err = WriteFileAtomic(metadataPath, updatedData); err != nil {
+	if err = writeFileAtomic(metadataPath, updatedData); err != nil {
 		return err
 	}
 
@@ -107,7 +107,7 @@ func (a *App) CreateStory(title string, description string) (string, error) {
 	}
 	metadataPath := filepath.Join(storiesPath, storyID, MetadataFileName)
 
-	if err := WriteFileAtomic(metadataPath, data); err != nil {
+	if err := writeFileAtomic(metadataPath, data); err != nil {
 		return "", err
 	}
 

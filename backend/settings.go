@@ -26,5 +26,5 @@ func (a *App) LoadSettings() (string, error) {
 
 func (a *App) SaveSettings(data string) error {
 	path := getSettingsPath()
-	return WriteFileAtomic(filepath.Join(path, SettingsFileName), []byte(data))
+	return writeFileAtomic(filepath.Join(path, SettingsFileName), []byte(data))
 }

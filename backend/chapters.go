@@ -30,7 +30,7 @@ func (a *App) CreateChapter(title string, storyID string) (chapterID string, err
 	chapterID = "chapter-" + uuid.NewString() + ".md"
 	chapterPath := filepath.Join(storiesPath, storyID, chapterID)
 
-	if err = WriteFileAtomic(chapterPath, nil); err != nil {
+	if err = writeFileAtomic(chapterPath, nil); err != nil {
 		return "", err
 	}
 

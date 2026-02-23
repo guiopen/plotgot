@@ -23,7 +23,7 @@ func (a *App) Startup(ctx context.Context) {
 	a.ctx = ctx
 }
 
-func WriteFileAtomic(filename string, data []byte) error {
+func writeFileAtomic(filename string, data []byte) error {
 	dir := filepath.Dir(filename)
 
 	if err := os.MkdirAll(dir, 0700); err != nil {
