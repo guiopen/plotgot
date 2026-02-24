@@ -75,24 +75,28 @@ func (a *App) DeleteChapter(storyID string, chapterID string) error {
 		return errors.New("empty chapter ID")
 	}
 
-	mutex := getMetadataMutex(storyID)
-	mutex.Lock()
-	defer mutex.Unlock()
+	// Scope metadata update to release mutex early
+	err := func() error {
+		mutex := getMetadataMutex(storyID)
+		mutex.Lock()
+		defer mutex.Unlock()
 
-	storyMetadata, err := loadStoryMetadata(storyID)
+		storyMetadata, err := loadStoryMetadata(storyID)
+		if err != nil {
+			return err
+		}
+
+		idx := slices.IndexFunc(storyMetadata.Chapters, func(c ChapterListItem) bool {
+			return c.ID == chapterID
+		})
+		if idx == -1 {
+			return errors.New("chapter not found")
+		}
+
+		storyMetadata.Chapters = slices.Delete(storyMetadata.Chapters, idx, idx+1)
+		return saveStoryMetadata(storyID, storyMetadata)
+	}()
 	if err != nil {
-		return err
-	}
-
-	idx := slices.IndexFunc(storyMetadata.Chapters, func(c ChapterListItem) bool {
-		return c.ID == chapterID
-	})
-	if idx == -1 {
-		return errors.New("chapter not found")
-	}
-
-	storyMetadata.Chapters = slices.Delete(storyMetadata.Chapters, idx, idx+1)
-	if err := saveStoryMetadata(storyID, storyMetadata); err != nil {
 		return err
 	}
 
