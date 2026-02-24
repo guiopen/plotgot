@@ -17,10 +17,10 @@ type ChapterListItem struct {
 
 func (a *App) CreateChapter(title string, storyID string) (chapterID string, err error) {
 	if title == "" {
-		return "", errors.New("Empty title")
+		return "", errors.New("empty title")
 	}
 	if storyID == "" {
-		return "", errors.New("Empty story ID")
+		return "", errors.New("empty story ID")
 	}
 
 	var storiesPath string
@@ -69,10 +69,10 @@ func (a *App) CreateChapter(title string, storyID string) (chapterID string, err
 
 func (a *App) DeleteChapter(storyID string, chapterID string) error {
 	if storyID == "" {
-		return errors.New("Empty story ID")
+		return errors.New("empty story ID")
 	}
 	if chapterID == "" {
-		return errors.New("Empty chapter ID")
+		return errors.New("empty chapter ID")
 	}
 
 	mutex := getMetadataMutex(storyID)
@@ -88,7 +88,7 @@ func (a *App) DeleteChapter(storyID string, chapterID string) error {
 		return c.ID == chapterID
 	})
 	if idx == -1 {
-		return errors.New("Chapter not found")
+		return errors.New("chapter not found")
 	}
 
 	storyMetadata.Chapters = slices.Delete(storyMetadata.Chapters, idx, idx+1)

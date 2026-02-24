@@ -36,7 +36,7 @@ func getStoriesPath() (string, error) {
 
 func loadStoryMetadata(storyID string) (*StoryMetadata, error) {
 	if storyID == "" {
-		return nil, errors.New("Empty ID")
+		return nil, errors.New("empty ID")
 	}
 
 	storiesPath, err := getStoriesPath()
@@ -59,10 +59,10 @@ func loadStoryMetadata(storyID string) (*StoryMetadata, error) {
 
 func saveStoryMetadata(storyID string, storyMetadata *StoryMetadata) error {
 	if storyID == "" {
-		return errors.New("Empty ID")
+		return errors.New("empty ID")
 	}
 	if storyMetadata == nil {
-		return errors.New("Missing metadata")
+		return errors.New("missing metadata")
 	}
 
 	updatedData, err := json.MarshalIndent(storyMetadata, "", "\t")
