@@ -90,20 +90,24 @@ func (a *App) DeleteChapter(storyID string, chapterID string) error {
 	if idx == -1 {
 		return errors.New("Chapter not found")
 	}
-	storyMetadata.Chapters = slices.Delete(storyMetadata.Chapters, idx, idx+1)
 
-	if err = saveStoryMetadata(storyID, storyMetadata); err != nil {
+	storyMetadata.Chapters = slices.Delete(storyMetadata.Chapters, idx, idx+1)
+	if err := saveStoryMetadata(storyID, storyMetadata); err != nil {
 		return err
 	}
+
+	// Once the metadata is updated, the chapter is considered deleted from the app's perspective.
+	// We now attempt to delete the physical file, but we do not return an error if this fails.
 
 	storiesPath, err := getStoriesPath()
 	if err != nil {
-		return err
+		wailsRuntime.LogErrorf(a.ctx, "DeleteChapter cleanup skipped: failed to get stories path | Story: %s | Chapter: %s | Error: %v", storyID, chapterID, err)
+		return nil // Stop here to avoid joining paths with an empty string
 	}
+
 	chapterPath := filepath.Join(storiesPath, storyID, chapterID)
-	err = os.Remove(chapterPath)
-	if err != nil && !errors.Is(err, os.ErrNotExist) {
-		return err
+	if err := os.Remove(chapterPath); err != nil && !errors.Is(err, os.ErrNotExist) {
+		wailsRuntime.LogErrorf(a.ctx, "DeleteChapter orphaned file: failed to delete physical file | Path: %s | Error: %v", chapterPath, err)
 	}
 
 	return nil
