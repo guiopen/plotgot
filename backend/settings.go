@@ -5,26 +5,34 @@ import (
 	"path/filepath"
 )
 
-const SettingsFileName = "settings.json"
+func getSettingsPath() (string, error) {
+	dir, err := os.UserConfigDir()
+	if err != nil {
+		return "", err
+	}
 
-func getSettingsPath() string {
-	dir, _ := os.UserConfigDir()
-	// Win: AppData/Roaming/plotgot
-	// Mac: Library/Application Support/plotgot
-	// Linux: ~/.config/plotgot
-	return filepath.Join(dir, AppName)
+	return filepath.Join(dir, AppName, "settings.json"), nil
 }
 
 func (a *App) LoadSettings() (string, error) {
-	path := filepath.Join(getSettingsPath(), SettingsFileName)
+	path, err := getSettingsPath()
+	if err != nil {
+		return "", err
+	}
+
 	content, err := os.ReadFile(path)
 	if err != nil {
 		return "", err
 	}
+
 	return string(content), nil
 }
 
 func (a *App) SaveSettings(data string) error {
-	path := getSettingsPath()
-	return writeFileAtomic(filepath.Join(path, SettingsFileName), []byte(data))
+	path, err := getSettingsPath()
+	if err != nil {
+		return err
+	}
+
+	return writeFileAtomic(path, []byte(data))
 }
