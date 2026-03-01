@@ -2,12 +2,21 @@ package backend
 
 import (
 	"context"
+	"errors"
 	"os"
 	"path/filepath"
 	"runtime"
 )
 
 const AppName = "Plotgot"
+
+var (
+	errEmptyTitle      = errors.New("empty title")
+	errEmptyStoryID    = errors.New("empty story ID")
+	errEmptyChapterID  = errors.New("empty chapter ID")
+	errChapterNotFound = errors.New("chapter not found")
+	errMissingMetadata = errors.New("missing metadata")
+)
 
 type App struct {
 	ctx context.Context

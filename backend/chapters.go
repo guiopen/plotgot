@@ -17,10 +17,10 @@ type ChapterListItem struct {
 
 func (a *App) CreateChapter(title string, storyID string) (chapterID string, err error) {
 	if title == "" {
-		return "", errors.New("empty title")
+		return "", errEmptyTitle
 	}
 	if storyID == "" {
-		return "", errors.New("empty story ID")
+		return "", errEmptyStoryID
 	}
 
 	var storiesPath string
@@ -69,10 +69,10 @@ func (a *App) CreateChapter(title string, storyID string) (chapterID string, err
 
 func (a *App) DeleteChapter(storyID string, chapterID string) error {
 	if storyID == "" {
-		return errors.New("empty story ID")
+		return errEmptyStoryID
 	}
 	if chapterID == "" {
-		return errors.New("empty chapter ID")
+		return errEmptyChapterID
 	}
 
 	// Scope metadata update to release mutex early
@@ -90,7 +90,7 @@ func (a *App) DeleteChapter(storyID string, chapterID string) error {
 			return c.ID == chapterID
 		})
 		if idx == -1 {
-			return errors.New("chapter not found")
+			return errChapterNotFound
 		}
 
 		storyMetadata.Chapters = slices.Delete(storyMetadata.Chapters, idx, idx+1)
@@ -119,13 +119,13 @@ func (a *App) DeleteChapter(storyID string, chapterID string) error {
 
 func (a *App) RenameChapter(storyID string, chapterID string, newTitle string) error {
 	if storyID == "" {
-		return errors.New("empty story ID")
+		return errEmptyStoryID
 	}
 	if chapterID == "" {
-		return errors.New("empty chapter ID")
+		return errEmptyChapterID
 	}
 	if newTitle == "" {
-		return errors.New("empty title")
+		return errEmptyTitle
 	}
 
 	mutex := getMetadataMutex(storyID)
@@ -141,7 +141,7 @@ func (a *App) RenameChapter(storyID string, chapterID string, newTitle string) e
 		return c.ID == chapterID
 	})
 	if idx == -1 {
-		return errors.New("chapter not found")
+		return errChapterNotFound
 	}
 
 	storyMetadata.Chapters[idx].Title = newTitle

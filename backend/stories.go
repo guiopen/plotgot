@@ -2,7 +2,6 @@ package backend
 
 import (
 	"encoding/json"
-	"errors"
 	"hash/crc32"
 	"os"
 	"path/filepath"
@@ -36,7 +35,7 @@ func getStoriesPath() (string, error) {
 
 func loadStoryMetadata(storyID string) (*StoryMetadata, error) {
 	if storyID == "" {
-		return nil, errors.New("empty ID")
+		return nil, errEmptyStoryID
 	}
 
 	storiesPath, err := getStoriesPath()
@@ -59,10 +58,10 @@ func loadStoryMetadata(storyID string) (*StoryMetadata, error) {
 
 func saveStoryMetadata(storyID string, storyMetadata *StoryMetadata) error {
 	if storyID == "" {
-		return errors.New("empty ID")
+		return errEmptyStoryID
 	}
 	if storyMetadata == nil {
-		return errors.New("missing metadata")
+		return errMissingMetadata
 	}
 
 	updatedData, err := json.MarshalIndent(storyMetadata, "", "\t")
@@ -89,6 +88,10 @@ func getMetadataMutex(storyID string) *sync.Mutex {
 }
 
 func (a *App) CreateStory(title string, description string) (string, error) {
+	if title == "" {
+		return "", errEmptyTitle
+	}
+
 	metadata := StoryMetadata{
 		Title:       title,
 		Description: description,
@@ -116,7 +119,7 @@ func (a *App) CreateStory(title string, description string) (string, error) {
 
 func (a *App) DeleteStory(storyID string) error {
 	if storyID == "" {
-		return errors.New("Empty ID")
+		return errEmptyStoryID
 	}
 
 	mutex := getMetadataMutex(storyID)
@@ -170,6 +173,13 @@ func (a *App) ListStories() ([]StoryListItem, error) {
 }
 
 func (a *App) UpdateStoryDetails(storyID string, title string, description string) error {
+	if storyID == "" {
+		return errEmptyStoryID
+	}
+	if title == "" {
+		return errEmptyTitle
+	}
+
 	mutex := getMetadataMutex(storyID)
 	mutex.Lock()
 	defer mutex.Unlock()
