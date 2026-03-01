@@ -36,7 +36,7 @@ func (a *App) CreateChapter(title string, storyID string) (chapterID string, err
 		return "", err
 	}
 
-	// delete the file if we face an error adding the chapter to the metadata
+	// Delete the file if we face an error adding the chapter to the metadata
 	defer func() {
 		if err != nil {
 			if removeErr := os.Remove(chapterPath); removeErr != nil {
@@ -100,8 +100,8 @@ func (a *App) DeleteChapter(storyID string, chapterID string) error {
 		return err
 	}
 
-	// Once the metadata is updated, the chapter is considered deleted from the app's perspective.
-	// We now attempt to delete the physical file, but we do not return an error if this fails.
+	// Once the metadata is updated, the chapter is considered deleted from the app's perspective
+	// We now attempt to delete the physical file, but we do not return an error if this fails
 
 	storiesPath, err := getStoriesPath()
 	if err != nil {
