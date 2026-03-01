@@ -116,3 +116,34 @@ func (a *App) DeleteChapter(storyID string, chapterID string) error {
 
 	return nil
 }
+
+func (a *App) RenameChapter(storyID string, chapterID string, newTitle string) error {
+	if storyID == "" {
+		return errors.New("empty story ID")
+	}
+	if chapterID == "" {
+		return errors.New("empty chapter ID")
+	}
+	if newTitle == "" {
+		return errors.New("empty title")
+	}
+
+	mutex := getMetadataMutex(storyID)
+	mutex.Lock()
+	defer mutex.Unlock()
+
+	storyMetadata, err := loadStoryMetadata(storyID)
+	if err != nil {
+		return err
+	}
+
+	idx := slices.IndexFunc(storyMetadata.Chapters, func(c ChapterListItem) bool {
+		return c.ID == chapterID
+	})
+	if idx == -1 {
+		return errors.New("chapter not found")
+	}
+
+	storyMetadata.Chapters[idx].Title = newTitle
+	return saveStoryMetadata(storyID, storyMetadata)
+}
