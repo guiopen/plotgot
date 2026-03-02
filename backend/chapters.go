@@ -147,3 +147,54 @@ func (a *App) RenameChapter(storyID string, chapterID string, newTitle string) e
 	storyMetadata.Chapters[idx].Title = newTitle
 	return saveStoryMetadata(storyID, storyMetadata)
 }
+
+func (a *App) LoadChapter(storyID string, chapterID string) (string, error) {
+	if storyID == "" {
+		return "", errEmptyStoryID
+	}
+	if chapterID == "" {
+		return "", errEmptyChapterID
+	}
+
+	storiesPath, err := getStoriesPath()
+	if err != nil {
+		return "", err
+	}
+
+	chapterPath := filepath.Join(storiesPath, storyID, chapterID)
+	content, err := os.ReadFile(chapterPath)
+	if err != nil {
+		return "", err
+	}
+
+	return string(content), nil
+}
+
+func (a *App) SaveChapter(storyID string, chapterID string, content string) error {
+	if storyID == "" {
+		return errEmptyStoryID
+	}
+	if chapterID == "" {
+		return errEmptyChapterID
+	}
+
+	storyMetadata, err := loadStoryMetadata(storyID)
+	if err != nil {
+		return err
+	}
+
+	idx := slices.IndexFunc(storyMetadata.Chapters, func(c ChapterListItem) bool {
+		return c.ID == chapterID
+	})
+	if idx == -1 {
+		return errChapterNotFound
+	}
+
+	storiesPath, err := getStoriesPath()
+	if err != nil {
+		return err
+	}
+
+	chapterPath := filepath.Join(storiesPath, storyID, chapterID)
+	return writeFileAtomic(chapterPath, []byte(content))
+}
