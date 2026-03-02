@@ -15,6 +15,16 @@ type ChapterListItem struct {
 	Title string `json:"title"`
 }
 
+func findChapterIndex(chapters []ChapterListItem, chapterID string) (int, error) {
+	idx := slices.IndexFunc(chapters, func(c ChapterListItem) bool {
+		return c.ID == chapterID
+	})
+	if idx == -1 {
+		return -1, errChapterNotFound
+	}
+	return idx, nil
+}
+
 func (a *App) CreateChapter(title string, storyID string) (chapterID string, err error) {
 	if title == "" {
 		return "", errEmptyTitle
@@ -86,11 +96,9 @@ func (a *App) DeleteChapter(storyID string, chapterID string) error {
 			return err
 		}
 
-		idx := slices.IndexFunc(storyMetadata.Chapters, func(c ChapterListItem) bool {
-			return c.ID == chapterID
-		})
-		if idx == -1 {
-			return errChapterNotFound
+		idx, err := findChapterIndex(storyMetadata.Chapters, chapterID)
+		if err != nil {
+			return err
 		}
 
 		storyMetadata.Chapters = slices.Delete(storyMetadata.Chapters, idx, idx+1)
@@ -137,11 +145,9 @@ func (a *App) RenameChapter(storyID string, chapterID string, newTitle string) e
 		return err
 	}
 
-	idx := slices.IndexFunc(storyMetadata.Chapters, func(c ChapterListItem) bool {
-		return c.ID == chapterID
-	})
-	if idx == -1 {
-		return errChapterNotFound
+	idx, err := findChapterIndex(storyMetadata.Chapters, chapterID)
+	if err != nil {
+		return err
 	}
 
 	storyMetadata.Chapters[idx].Title = newTitle
@@ -183,11 +189,10 @@ func (a *App) SaveChapter(storyID string, chapterID string, content string) erro
 		return err
 	}
 
-	idx := slices.IndexFunc(storyMetadata.Chapters, func(c ChapterListItem) bool {
-		return c.ID == chapterID
-	})
-	if idx == -1 {
-		return errChapterNotFound
+	// Ensure the chapter exists
+	_, err = findChapterIndex(storyMetadata.Chapters, chapterID)
+	if err != nil {
+		return err
 	}
 
 	storiesPath, err := getStoriesPath()
