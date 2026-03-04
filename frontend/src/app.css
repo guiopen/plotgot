@@ -1,15 +1,14 @@
 @import "modern-normalize/modern-normalize.css";
 
 :root {
-	--main-background-color: rgb(255, 255, 255);
-	--main-text-color: rgb(0, 0, 0);
-	--accent-color: rgb(205, 205, 205);
-	--selection-color: rgb(200, 200, 200);
+	--color-primary: rgb(255, 255, 255);
+	--color-secondary: rgb(0, 0, 0);
 }
 
-/*[data-theme="dark"] {
-    TODO
-}*/
+[data-theme="dark"] {
+	--color-primary: rgb(0, 0, 0);
+	--color-secondary: rgb(255, 255, 255);
+}
 
 html,
 body {
