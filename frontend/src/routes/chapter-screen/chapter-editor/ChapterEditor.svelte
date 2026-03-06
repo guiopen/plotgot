@@ -86,12 +86,12 @@
 		height: 100%;
 	}
 
-	:global(.cm-editor) {
+	.editorContainer :global(.cm-editor) {
 		height: 100%;
 		background-color: var(--color-primary);
 	}
 
-	:global(.cm-editor.cm-focused) {
+	.editorContainer :global(.cm-editor.cm-focused) {
 		outline: none;
 	}
 
@@ -99,21 +99,21 @@
 		background-color: var(--color-secondary);
 	}
 
-	:global(.cm-editor .cm-content ::selection) {
+	.editorContainer :global(.cm-editor .cm-content ::selection) {
 		color: var(--color-primary);
 	}
 
-	:global(.cm-editor .cm-cursor) {
+	.editorContainer :global(.cm-editor .cm-cursor) {
 		border-left-width: 2px;
 	}
 
-	:global(.cm-editor .cm-content) {
+	.editorContainer :global(.cm-editor .cm-content) {
 		padding: 0px;
 		padding-left: 1px; /* some left padding is needed so we dont partially hide the cursor at the start of a newline */
 		margin-top: -0.25em; /* A negative top margin is needed to compensate the line-height > 1.0 */
 	}
 
-	:global(.cm-editor .cm-line) {
+	.editorContainer :global(.cm-editor .cm-line) {
 		font-family: "IBM Plex Mono";
 		color: var(--color-secondary);
 		line-height: 1.5;
