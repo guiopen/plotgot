@@ -88,7 +88,7 @@
 
 	:global(.cm-editor) {
 		height: 100%;
-		background-color: var(--main-background-color);
+		background-color: var(--color-primary);
 	}
 
 	:global(.cm-editor.cm-focused) {
@@ -96,7 +96,11 @@
 	}
 
 	.editorContainer :global(.cm-editor .cm-selectionLayer .cm-selectionBackground) {
-		background-color: var(--selection-color);
+		background-color: var(--color-secondary);
+	}
+
+	:global(.cm-editor .cm-content ::selection) {
+		color: var(--color-primary);
 	}
 
 	:global(.cm-editor .cm-cursor) {
@@ -105,15 +109,14 @@
 
 	:global(.cm-editor .cm-content) {
 		padding: 0px;
-		padding-left: 1px; /* some left padding is needed so we dont partially  hide the cursor at the start of a newline */
+		padding-left: 1px; /* some left padding is needed so we dont partially hide the cursor at the start of a newline */
 		margin-top: -0.25em; /* A negative top margin is needed to compensate the line-height > 1.0 */
 	}
 
 	:global(.cm-editor .cm-line) {
-		font-family: "Plotfont";
-		color: var(--main-text-color);
+		font-family: "IBM Plex Mono";
+		color: var(--color-secondary);
 		line-height: 1.5;
-		letter-spacing: -0.03em;
 		padding: 0;
 	}
 </style>
