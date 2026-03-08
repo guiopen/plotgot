@@ -88,7 +88,7 @@
 
 	.editorContainer :global(.cm-editor) {
 		height: 100%;
-		background-color: var(--color-primary);
+		background-color: var(--color-paper);
 	}
 
 	.editorContainer :global(.cm-editor.cm-focused) {
@@ -96,11 +96,11 @@
 	}
 
 	.editorContainer :global(.cm-editor .cm-selectionLayer .cm-selectionBackground) {
-		background-color: var(--color-secondary);
+		background-color: var(--color-ink);
 	}
 
 	.editorContainer :global(.cm-editor .cm-content ::selection) {
-		color: var(--color-primary);
+		color: var(--color-paper);
 	}
 
 	.editorContainer :global(.cm-editor .cm-cursor) {
@@ -115,7 +115,7 @@
 
 	.editorContainer :global(.cm-editor .cm-line) {
 		font-family: "IBM Plex Mono";
-		color: var(--color-secondary);
+		color: var(--color-ink);
 		line-height: 1.5;
 		padding: 0;
 	}

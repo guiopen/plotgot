@@ -1,13 +1,13 @@
 @import "modern-normalize/modern-normalize.css";
 
 :root {
-	--color-primary: rgb(255, 255, 255);
-	--color-secondary: rgb(0, 0, 0);
+	--color-ink: rgb(0, 0, 0);
+	--color-paper: rgb(255, 255, 255);
 }
 
 [data-theme="dark"] {
-	--color-primary: rgb(0, 0, 0);
-	--color-secondary: rgb(255, 255, 255);
+	--color-ink: rgb(255, 255, 255);
+	--color-paper: rgb(0, 0, 0);
 }
 
 html,
