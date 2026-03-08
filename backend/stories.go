@@ -14,15 +14,15 @@ const MetadataFileName = "metadata.json"
 
 var metadataLocks [8]sync.Mutex
 
-type StoryListItem struct {
-	ID    string `json:"id"`
-	Title string `json:"title"`
-}
-
 type StoryMetadata struct {
 	Title       string            `json:"title"`
 	Description string            `json:"description"`
 	Chapters    []ChapterListItem `json:"chapters"`
+}
+
+type Story struct {
+	ID string `json:"id"`
+	StoryMetadata
 }
 
 func getStoriesPath() (string, error) {
@@ -134,7 +134,7 @@ func (a *App) DeleteStory(storyID string) error {
 	return os.RemoveAll(storyPath)
 }
 
-func (a *App) ListStories() ([]StoryListItem, error) {
+func (a *App) LoadStories() ([]Story, error) {
 	storiesPath, err := getStoriesPath()
 	if err != nil {
 		return nil, err
@@ -143,12 +143,12 @@ func (a *App) ListStories() ([]StoryListItem, error) {
 	entries, err := os.ReadDir(storiesPath)
 	if err != nil {
 		if os.IsNotExist(err) {
-			return []StoryListItem{}, nil
+			return []Story{}, nil
 		}
 		return nil, err
 	}
 
-	resultList := make([]StoryListItem, 0, len(entries))
+	resultList := make([]Story, 0, len(entries))
 
 	for _, entry := range entries {
 		if !entry.IsDir() {
@@ -161,9 +161,9 @@ func (a *App) ListStories() ([]StoryListItem, error) {
 			return nil, err
 		}
 
-		item := StoryListItem{
+		item := Story{
 			ID:    storyID,
-			Title: storyMetadata.Title,
+			StoryMetadata: *storyMetadata,
 		}
 
 		resultList = append(resultList, item)
