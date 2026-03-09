@@ -20,11 +20,6 @@ type StoryMetadata struct {
 	Chapters    []ChapterListItem `json:"chapters"`
 }
 
-type Story struct {
-	ID string `json:"id"`
-	StoryMetadata
-}
-
 func getStoriesPath() (string, error) {
 	dataPath, err := getDataPath()
 	if err != nil {
@@ -134,7 +129,7 @@ func (a *App) DeleteStory(storyID string) error {
 	return os.RemoveAll(storyPath)
 }
 
-func (a *App) LoadStories() ([]Story, error) {
+func (a *App) LoadStories() (map[string]StoryMetadata, error) {
 	storiesPath, err := getStoriesPath()
 	if err != nil {
 		return nil, err
@@ -143,12 +138,12 @@ func (a *App) LoadStories() ([]Story, error) {
 	entries, err := os.ReadDir(storiesPath)
 	if err != nil {
 		if os.IsNotExist(err) {
-			return []Story{}, nil
+			return map[string]StoryMetadata{}, nil
 		}
 		return nil, err
 	}
 
-	resultList := make([]Story, 0, len(entries))
+	stories := make(map[string]StoryMetadata, len(entries))
 
 	for _, entry := range entries {
 		if !entry.IsDir() {
@@ -161,15 +156,10 @@ func (a *App) LoadStories() ([]Story, error) {
 			return nil, err
 		}
 
-		item := Story{
-			ID:    storyID,
-			StoryMetadata: *storyMetadata,
-		}
-
-		resultList = append(resultList, item)
+		stories[storyID] = *storyMetadata
 	}
 
-	return resultList, nil
+	return stories, nil
 }
 
 func (a *App) UpdateStoryDetails(storyID string, title string, description string) error {

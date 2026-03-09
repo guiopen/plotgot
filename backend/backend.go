@@ -26,11 +26,13 @@ func NewApp() *App {
 	return &App{}
 }
 
-// Startup is called when the app starts
 // The context is saved so we can call the runtime methods
 func (a *App) Startup(ctx context.Context) {
 	a.ctx = ctx
 }
+
+// This is needed to make wails expose these types to the frontend
+func (a *App) DummyExport(_ StoryMetadata) {}
 
 func writeFileAtomic(filename string, data []byte) error {
 	dir := filepath.Dir(filename)
