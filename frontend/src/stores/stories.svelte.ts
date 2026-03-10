@@ -29,7 +29,9 @@ export async function deleteStory(storyID: string) {
 
 export async function updateStoryDetails(storyID: string, title: string, description: string) {
 	await UpdateStoryDetails(storyID, title, description)
-	const storyMetadata = _stories[storyID]
-	storyMetadata.title = title
-	storyMetadata.description = description
+	_stories[storyID] = new backend.StoryMetadata({
+		title,
+		description,
+		chapters: _stories[storyID].chapters,
+	})
 }
