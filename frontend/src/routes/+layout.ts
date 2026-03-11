@@ -1,5 +1,5 @@
 import {LogError} from "$lib/wailsjs/runtime/runtime"
-import {loadStories} from "../stores/stories.svelte"
+import {loadStories} from "$lib/stores/stories.svelte"
 
 export const prerender = true
 export const ssr = false
