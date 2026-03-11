@@ -1,7 +1,23 @@
-This is Plotgot, an app designed for writers to create their stories. It uses Wails v2 and follows a backend-frontend architecture. The backend is written in Go and the frontend in TypeScript using Svelte 5 and SvelteKit.
+# Project Context: Plotgot
 
-- The frontend can interact with the OS through the Wails runtime available at `frontend/src/lib/wailsjs/runtime`.
-- The frontend can interact with the backend using async functions available at `frontend/src/lib/wailsjs/go`.
-- Backend data structures are exposed at `frontend/src/lib/wailsjs/go/models.ts`.
-- The UI uses IBM Plex fonts (Mono, Sans, Serif) and a two-color palette (`--color-ink`, `--color-paper`). Available at `frontend/src/app.css`.
-- Data is persisted to the user's filesystem. The frontend accesses data through "stores" available at `frontend/src/stores`.
+Plotgot is a desktop application designed for writers to create, manage, and write their stories. It follows a backend-frontend architecture utilizing Wails v2. The backend is written in Go, and the frontend is built with TypeScript using Svelte 5 and SvelteKit.
+
+## Architecture & Integration Details
+
+- **Wails OS Interaction:** The frontend interacts with the OS through the Wails runtime, available at `frontend/src/lib/wailsjs/runtime`.
+- **Backend API:** Go backend functions are exposed to the frontend as asynchronous functions at `frontend/src/lib/wailsjs/go`.
+- **Data Models:** Backend data structures and types are generated and available to the frontend at `frontend/src/lib/wailsjs/go/models.ts`.
+- **State Management & Persistence:** Data is persisted to the user's filesystem. The frontend accesses and mutates this data through centralized Svelte stores located at `frontend/src/stores`.
+- **UI & Styling:** The application uses a minimalistic two-color palette (`--color-ink` for text/foreground, `--color-paper` for backgrounds) and the IBM Plex font family (Mono, Sans, Serif). Global styles and variables are defined in `frontend/src/app.css`.
+
+## Svelte 5 Guidelines
+
+- **Vanilla CSS:** All component styling must be done using standard CSS inside Svelte's `<style>` tags. Rely heavily on the CSS variables defined in `app.css`.
+- **Reactivity Only When Necessary:** Standard JavaScript variables (`let`, `const`) and inline calculations are highly performant in Svelte and should be your default. Unlike React, you do not need to wrap everything in state. Reserve `$state`, `$derived`, and `$effect` for data that must trigger a UI update when it changes.
+- **State Consolidation & Smart Props:** Avoid cluttering parent components with excessive `$state` variables just to orchestrate children or modals (e.g., do not create multiple state variables for titles, descriptions, and IDs just to pass them down). Prioritize passing data via function parameters and component props rather than relying on shared `$state`.
+
+## TypeScript Guidelines
+
+- **Function Declarations:** Always use the `function` keyword for named functions (e.g., `function doSomething() { ... }`). Avoid assigning arrow functions to variables for standard functions, though inline arrow functions are acceptable for callbacks.
+- **Module Pattern over Classes:** Do not use ES6 `class` syntax for object orientation. If encapsulation or stateful objects are needed, use the Module Pattern (returning objects with methods that leverage closures). Reference `frontend/src/stores/stories.svelte.ts` for the standard implementation style.
+- **Fail-Fast Principle ("Let it crash"):** Do not swallow errors or use excessive defensive programming. If the application encounters an inconsistent or unexpected state (e.g., trying to access a value that should absolutely exist but is `undefined`), it is better to propagate the error than masking it with `if` checks or optional chaining.
