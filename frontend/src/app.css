@@ -2,11 +2,13 @@
 
 :root {
 	--color-ink: rgb(0, 0, 0);
+	--color-ink-raw: 0 0 0;
 	--color-paper: rgb(255, 255, 255);
 }
 
 [data-theme="dark"] {
 	--color-ink: rgb(255, 255, 255);
+	--color-ink-raw: 255 255 255;
 	--color-paper: rgb(0, 0, 0);
 }
 
@@ -16,6 +18,11 @@ body {
 	font-synthesis: none;
 	font-variant-ligatures: none;
 	font-family: "IBM Plex Sans";
+}
+
+::selection {
+	background: var(--color-ink);
+	color: var(--color-paper);
 }
 
 /* IBM Plex Mono */
