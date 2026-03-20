@@ -1,4 +1,6 @@
 <script lang="ts">
+	import BaseModal from "./BaseModal.svelte"
+
 	type ConfirmationModalProps = {
 		onClose: () => void
 		onConfirm: () => void
@@ -8,7 +10,10 @@
 	let {onClose, onConfirm, message}: ConfirmationModalProps = $props()
 </script>
 
-<div class="overlay">
+<BaseModal
+	showModal={true}
+	onclose={onClose}
+>
 	<div class="modal">
 		<div class="message">
 			{message}
@@ -33,18 +38,9 @@
 			</button>
 		</div>
 	</div>
-</div>
+</BaseModal>
 
 <style>
-	.overlay {
-		position: fixed;
-		inset: 0;
-		display: grid;
-		place-items: center;
-		background: rgb(var(--color-ink-raw) / 0.5);
-		z-index: 1000;
-	}
-
 	.modal {
 		background: var(--color-paper);
 		border: 2px solid var(--color-ink);
@@ -64,6 +60,11 @@
 		display: flex;
 		justify-content: flex-end;
 		gap: 8px;
+	}
+
+	.action-button:focus,
+	.action-button:focus-visible {
+		outline: none;
 	}
 
 	.action-button {

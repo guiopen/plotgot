@@ -23,6 +23,11 @@
 </dialog>
 
 <style>
+	dialog {
+		padding: 0;
+		border: 0;
+	}
+
 	dialog::backdrop {
 		background: rgb(var(--color-ink-raw) / 0.5);
 	}
