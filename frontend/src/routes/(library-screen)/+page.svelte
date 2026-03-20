@@ -1,29 +1,26 @@
 <script lang="ts">
+	import {goto} from "$app/navigation"
 	import {stories, deleteStory} from "$lib/stores/stories.svelte"
 	import {Plus, SquarePen, Trash2} from "@lucide/svelte"
 	import StoryModal from "./StoryModal.svelte"
-	import ConfirmationModal from "./ConfirmationModal.svelte"
+	import ConfirmationModal from "$lib/components/ConfirmationModal.svelte"
 
 	type ModalContext = {title: string; description: string; id: string | undefined}
 
 	let modalContext = $state<ModalContext | null>(null)
 	let deleteStoryID = $state<string | null>(null)
 
-	function openModaCreation() {
-		modalContext = {title: "", description: "", id: undefined}
-	}
-
-	function openModaEdit(storyID: string, title: string, description: string) {
-		modalContext = {title, description, id: storyID}
-	}
-
-	function openDeleteConfirmation(storyID: string) {
-		deleteStoryID = storyID
+	function openModal(title = "", description = "", id: string | undefined = undefined) {
+		modalContext = {title, description, id}
 	}
 
 	async function confirmDelete() {
 		if (deleteStoryID) await deleteStory(deleteStoryID)
 		deleteStoryID = null
+	}
+
+	function navigateToStory(storyID: string) {
+		goto("/story-screen", {state: {storyID}})
 	}
 </script>
 
@@ -31,7 +28,7 @@
 	<div class="list-container">
 		<button
 			class="add-story-button"
-			onclick={openModaCreation}
+			onclick={() => openModal()}
 		>
 			<Plus
 				class="plus-icon"
@@ -40,12 +37,21 @@
 			/>
 		</button>
 		{#each Object.entries(stories.all) as [storyID, story] (storyID)}
-			<div class="story-item">
+			<div
+				class="story-item"
+				role="button"
+				tabindex="0"
+				onclick={() => navigateToStory(storyID)}
+				onkeydown={e => e.key === "Enter" && navigateToStory(storyID)}
+			>
 				<div class="story-title">{story.title}</div>
 				<div class="story-actions">
 					<button
 						class="story-action-button"
-						onclick={() => openModaEdit(storyID, story.title, story.description)}
+						onclick={e => {
+							e.stopPropagation()
+							openModal(story.title, story.description, storyID)
+						}}
 					>
 						<SquarePen
 							size={18}
@@ -54,7 +60,10 @@
 					</button>
 					<button
 						class="story-action-button"
-						onclick={() => openDeleteConfirmation(storyID)}
+						onclick={e => {
+							e.stopPropagation()
+							deleteStoryID = storyID
+						}}
 					>
 						<Trash2
 							size={18}
@@ -78,6 +87,7 @@
 
 	{#if deleteStoryID}
 		<ConfirmationModal
+			message="Are you sure you want to delete this story?"
 			onClose={() => (deleteStoryID = null)}
 			onConfirm={confirmDelete}
 		/>

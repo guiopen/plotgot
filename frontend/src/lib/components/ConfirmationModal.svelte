@@ -2,38 +2,32 @@
 	type ConfirmationModalProps = {
 		onClose: () => void
 		onConfirm: () => void
-		title?: string
+		message: string
 	}
 
-	let {onClose, onConfirm, title}: ConfirmationModalProps = $props()
-
-	function handleCancel() {
-		onClose()
-	}
-
-	function handleConfirm() {
-		onConfirm()
-		onClose()
-	}
+	let {onClose, onConfirm, message}: ConfirmationModalProps = $props()
 </script>
 
 <div class="overlay">
 	<div class="modal">
 		<div class="message">
-			{title ?? "Are you sure you want to delete this story?"}
+			{message}
 		</div>
 		<div class="actions">
 			<button
 				class="action-button"
 				type="button"
-				onclick={handleCancel}
+				onclick={onClose}
 			>
 				Cancel
 			</button>
 			<button
 				class="action-button action-button-primary"
 				type="button"
-				onclick={handleConfirm}
+				onclick={() => {
+					onConfirm()
+					onClose()
+				}}
 			>
 				Delete
 			</button>

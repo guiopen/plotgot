@@ -12,6 +12,13 @@
 	const MAX_FONT_SIZE = 48
 	const FONT_SIZE_STEP = 4
 
+	type ChapterEditorProps = {
+		initialContent?: string
+		onSave?: (content: string) => void
+	}
+
+	let {initialContent = "", onSave = () => {}}: ChapterEditorProps = $props()
+
 	let fontSize = $state(20)
 
 	// This is needed so codemirror can update cursor size and position when font size changes
@@ -19,6 +26,8 @@
 
 	let editorContainer: HTMLDivElement
 	let editorView: EditorView
+	let saveTimer: ReturnType<typeof setTimeout> | null = null
+	let dirty = false
 
 	function fontSizeTheme(size: number) {
 		return EditorView.theme({
@@ -49,6 +58,7 @@
 
 	onMount(() => {
 		editorView = new EditorView({
+			doc: initialContent,
 			parent: editorContainer,
 			extensions: [
 				syntaxHighlighting(highlightStyle),
@@ -57,6 +67,17 @@
 				plotgotMarkdown,
 				EditorView.lineWrapping,
 				fontSizeCompartment.of(fontSizeTheme(fontSize)),
+				EditorView.updateListener.of(update => {
+					if (update.docChanged) {
+						dirty = true
+						if (saveTimer) clearTimeout(saveTimer)
+						saveTimer = setTimeout(() => {
+							onSave(update.state.doc.toString())
+							dirty = false
+							saveTimer = null
+						}, 2000)
+					}
+				}),
 				keymap.of([
 					...standardKeymap,
 					...historyKeymap,
@@ -70,9 +91,9 @@
 	})
 
 	onDestroy(() => {
-		if (editorView) {
-			editorView.destroy()
-		}
+		if (saveTimer) clearTimeout(saveTimer)
+		if (dirty && editorView) onSave(editorView.state.doc.toString())
+		if (editorView) editorView.destroy()
 	})
 </script>
 
