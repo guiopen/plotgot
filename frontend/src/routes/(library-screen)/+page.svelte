@@ -3,7 +3,7 @@
 	import {stories, deleteStory} from "$lib/stores/stories.svelte"
 	import {Plus, SquarePen, Trash2} from "@lucide/svelte"
 	import StoryModal from "./StoryModal.svelte"
-	import ConfirmationModal from "$lib/components/ConfirmationModal.svelte"
+	import ConfirmationModal from "$lib/ui/ConfirmationModal.svelte"
 
 	type ModalContext = {title: string; description: string; id: string | undefined}
 

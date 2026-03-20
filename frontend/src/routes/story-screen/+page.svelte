@@ -6,7 +6,7 @@
 	import {stories} from "$lib/stores/stories.svelte"
 	import {ArrowLeft, Plus, SquarePen, Trash2} from "@lucide/svelte"
 	import ChapterModal from "./ChapterModal.svelte"
-	import ConfirmationModal from "$lib/components/ConfirmationModal.svelte"
+	import ConfirmationModal from "$lib/ui/ConfirmationModal.svelte"
 
 	type ModalContext = {title: string; id: string | undefined}
 
