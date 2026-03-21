@@ -16,6 +16,7 @@ Plotgot is a desktop application designed for writers to create, manage, and wri
 - **Reactivity Only When Necessary:** Standard JavaScript variables (`let`, `const`) and inline calculations are highly performant in Svelte and should be your default. Unlike React, you do not need to wrap everything in state. Reserve `$state`, `$derived`, and `$effect` for data that must trigger a UI update when it changes.
 - **State Consolidation & Smart Props:** Avoid cluttering parent components with excessive `$state` variables just to orchestrate children or modals (e.g., do not create multiple state variables for titles, descriptions, and IDs just to pass them down). Prioritize passing data via function parameters and component props rather than relying on shared `$state`.
 - **Deep Reactivity & Direct Mutation:** Svelte 5's `$state` uses JavaScript Proxies, meaning plain objects and arrays are deeply reactive by default. You do not need to use spread operators to clone entire objects/arrays just to trigger a re-render. Instead, mutate the state directly at any depth.
+- **Scoped CSS & Direct Tag Styling:** Svelte's `<style>` tags are inherently scoped to the component. Take advantage of this by styling HTML elements directly (e.g., `button { ... }`, `input { ... }`, `main { ... }`) when they are the only ones of their kind in the file. Avoid inventing unnecessary class names (like `.submit-btn` or `.container`) unless you have multiple elements of the exact same type within the same component that require distinctly different styles.
 
 ## TypeScript Guidelines
 
