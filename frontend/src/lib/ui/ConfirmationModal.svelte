@@ -51,7 +51,6 @@
 	.message {
 		color: var(--color-ink);
 		font: inherit;
-		font-size: 18px;
 	}
 
 	.actions {

@@ -4,6 +4,9 @@
 	--color-ink: rgb(0, 0, 0);
 	--color-ink-raw: 0 0 0;
 	--color-paper: rgb(255, 255, 255);
+
+	--font-size-ui: 18px;
+	--font-size-editor: 20px;
 }
 
 [data-theme="dark"] {
@@ -16,6 +19,7 @@ html,
 body {
 	height: 100%;
 	font-synthesis: none;
+	font-size: var(--font-size-ui);
 	font-variant-ligatures: none;
 	font-family: "IBM Plex Sans";
 }

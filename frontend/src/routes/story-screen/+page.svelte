@@ -173,7 +173,6 @@
 		border: 2px solid var(--color-ink);
 		height: 30px;
 		color: var(--color-ink);
-		font-size: 18px;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
