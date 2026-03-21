@@ -117,8 +117,9 @@
 
 	{#if deleteChapterID}
 		<ConfirmationModal
+			showModal={true}
 			message="Are you sure you want to delete this chapter?"
-			onClose={() => (deleteChapterID = null)}
+			onclose={() => (deleteChapterID = null)}
 			onConfirm={confirmDelete}
 		/>
 	{/if}

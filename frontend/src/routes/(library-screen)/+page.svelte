@@ -87,8 +87,9 @@
 
 	{#if deleteStoryID}
 		<ConfirmationModal
+			showModal={true}
 			message="Are you sure you want to delete this story?"
-			onClose={() => (deleteStoryID = null)}
+			onclose={() => (deleteStoryID = null)}
 			onConfirm={confirmDelete}
 		/>
 	{/if}

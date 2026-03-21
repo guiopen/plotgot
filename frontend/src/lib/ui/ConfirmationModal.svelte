@@ -2,17 +2,18 @@
 	import BaseModal from "./BaseModal.svelte"
 
 	type ConfirmationModalProps = {
-		onClose: () => void
+		showModal: boolean
+		onclose: () => void
 		onConfirm: () => void
 		message: string
 	}
 
-	let {onClose, onConfirm, message}: ConfirmationModalProps = $props()
+	let {showModal, onclose, onConfirm, message}: ConfirmationModalProps = $props()
 </script>
 
 <BaseModal
-	showModal={true}
-	onclose={onClose}
+	{showModal}
+	{onclose}
 >
 	<div class="modal">
 		<div class="message">
@@ -22,17 +23,14 @@
 			<button
 				class="action-button"
 				type="button"
-				onclick={onClose}
+				onclick={onclose}
 			>
 				Cancel
 			</button>
 			<button
 				class="action-button action-button-primary"
 				type="button"
-				onclick={() => {
-					onConfirm()
-					onClose()
-				}}
+				onclick={onConfirm}
 			>
 				Delete
 			</button>
