@@ -1,7 +1,7 @@
 <script lang="ts">
 	import {goto} from "$app/navigation"
 	import {page} from "$app/state"
-	import {ArrowLeft} from "@lucide/svelte"
+	import ArrowLeft from "@lucide/svelte/icons/arrow-left"
 	import {loadChapter, saveChapter} from "$lib/stores/chapters.svelte"
 	import ChapterEditor from "./chapter-editor/ChapterEditor.svelte"
 

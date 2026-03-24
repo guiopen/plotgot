@@ -4,7 +4,10 @@
 	import {backend} from "$lib/wailsjs/go/models"
 	import {createChapter, deleteChapter, renameChapter} from "$lib/stores/chapters.svelte"
 	import {stories} from "$lib/stores/stories.svelte"
-	import {ArrowLeft, Plus, SquarePen, Trash2} from "@lucide/svelte"
+	import ArrowLeft from "@lucide/svelte/icons/arrow-left"
+	import Plus from "@lucide/svelte/icons/plus"
+	import SquarePen from "@lucide/svelte/icons/square-pen"
+	import Trash2 from "@lucide/svelte/icons/trash-2"
 	import ChapterModal from "./ChapterModal.svelte"
 	import ConfirmationModal from "$lib/ui/ConfirmationModal.svelte"
 

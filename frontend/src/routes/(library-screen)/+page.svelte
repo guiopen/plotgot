@@ -1,7 +1,9 @@
 <script lang="ts">
 	import {goto} from "$app/navigation"
 	import {stories, deleteStory} from "$lib/stores/stories.svelte"
-	import {Plus, SquarePen, Trash2} from "@lucide/svelte"
+	import Plus from "@lucide/svelte/icons/plus"
+	import SquarePen from "@lucide/svelte/icons/square-pen"
+	import Trash2 from "@lucide/svelte/icons/trash-2"
 	import StoryModal from "./StoryModal.svelte"
 	import ConfirmationModal from "$lib/ui/ConfirmationModal.svelte"
 
