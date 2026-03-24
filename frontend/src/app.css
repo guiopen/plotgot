@@ -22,6 +22,7 @@ body {
 	font-size: var(--font-size-ui);
 	font-variant-ligatures: none;
 	font-family: "IBM Plex Sans";
+	color: var(--color-ink)
 }
 
 ::selection {

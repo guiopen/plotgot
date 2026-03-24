@@ -89,8 +89,9 @@
 		<ConfirmationModal
 			showModal={true}
 			message="Are you sure you want to delete this story?"
+			confirmLabel="Delete"
 			onclose={() => (deleteStoryID = null)}
-			onConfirm={confirmDelete}
+			onconfirm={confirmDelete}
 		/>
 	{/if}
 </div>

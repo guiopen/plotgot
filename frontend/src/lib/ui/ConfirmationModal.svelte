@@ -3,78 +3,52 @@
 
 	type ConfirmationModalProps = {
 		showModal: boolean
-		onclose: () => void
-		onConfirm: () => void
 		message: string
+		confirmLabel: string
+		onconfirm: () => void
+		onclose: () => void
 	}
 
-	let {showModal, onclose, onConfirm, message}: ConfirmationModalProps = $props()
+	let {showModal, message, confirmLabel, onconfirm, onclose}: ConfirmationModalProps = $props()
 </script>
 
 <BaseModal
 	{showModal}
 	{onclose}
 >
-	<div class="modal">
+	<div class="main-container">
 		<div class="message">
 			{message}
 		</div>
-		<div class="actions">
-			<button
-				class="action-button"
-				type="button"
-				onclick={onclose}
-			>
-				Cancel
-			</button>
-			<button
-				class="action-button action-button-primary"
-				type="button"
-				onclick={onConfirm}
-			>
-				Delete
-			</button>
+		<div class="buttons-container">
+			<button onclick={onclose}> Cancel </button>
+			<button onclick={onconfirm}> {confirmLabel} </button>
 		</div>
 	</div>
 </BaseModal>
 
 <style>
-	.modal {
+	.main-container {
 		background: var(--color-paper);
 		border: 2px solid var(--color-ink);
 		padding: 16px;
 		display: grid;
 		gap: 16px;
-		width: min(90vw, 420px);
+		width: 90vw;
+		max-width: 400px;
 	}
 
-	.message {
-		color: var(--color-ink);
-		font: inherit;
-	}
-
-	.actions {
+	.buttons-container {
 		display: flex;
 		justify-content: flex-end;
 		gap: 8px;
 	}
 
-	.action-button:focus,
-	.action-button:focus-visible {
-		outline: none;
-	}
-
-	.action-button {
+	button {
 		background: var(--color-paper);
 		border: 2px solid var(--color-ink);
 		color: var(--color-ink);
-		height: 34px;
-		padding: 0 14px;
-		font: inherit;
-	}
-
-	.action-button:hover {
-		background: var(--color-ink);
-		color: var(--color-paper);
+		padding: 6px 14px;
+		outline: none;
 	}
 </style>
