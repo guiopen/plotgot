@@ -1,9 +1,9 @@
 <script lang="ts">
 	import {goto} from "$app/navigation"
 	import {stories, deleteStory} from "$lib/stores/stories.svelte"
-	import Plus from "@lucide/svelte/icons/plus"
-	import SquarePen from "@lucide/svelte/icons/square-pen"
-	import Trash2 from "@lucide/svelte/icons/trash-2"
+	import PlusIcon from "phosphor-svelte/lib/PlusIcon"
+	import NotePencilIcon from "phosphor-svelte/lib/NotePencilIcon"
+	import TrashIcon from "phosphor-svelte/lib/TrashIcon"
 	import StoryModal from "./StoryModal.svelte"
 	import ConfirmationModal from "$lib/ui/ConfirmationModal.svelte"
 
@@ -32,10 +32,10 @@
 			class="add-story-button"
 			onclick={() => openModal()}
 		>
-			<Plus
+			<PlusIcon
 				class="plus-icon"
-				size={20}
-				strokeWidth={1.5}
+				size={18}
+				weight="bold"
 			/>
 		</button>
 		{#each Object.entries(stories.all) as [storyID, story] (storyID)}
@@ -55,9 +55,9 @@
 							openModal(story.title, story.description, storyID)
 						}}
 					>
-						<SquarePen
-							size={18}
-							strokeWidth={1.5}
+						<NotePencilIcon
+							size={22}
+							weight="regular"
 						/>
 					</button>
 					<button
@@ -67,9 +67,9 @@
 							deleteStoryID = storyID
 						}}
 					>
-						<Trash2
-							size={18}
-							strokeWidth={1.5}
+						<TrashIcon
+							size={22}
+							weight="regular"
 						/>
 					</button>
 				</div>

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import {goto} from "$app/navigation"
 	import {page} from "$app/state"
-	import ArrowLeft from "@lucide/svelte/icons/arrow-left"
+	import ArrowLeftIcon from "phosphor-svelte/lib/ArrowLeftIcon"
 	import {loadChapter, saveChapter} from "$lib/stores/chapters.svelte"
 	import ChapterEditor from "./chapter-editor/ChapterEditor.svelte"
 
@@ -15,10 +15,10 @@
 		class="back-button"
 		onclick={() => goto("/story-screen", {state: {storyID}})}
 	>
-		<ArrowLeft
+		<ArrowLeftIcon
 			class="back-icon"
-			size={20}
-			strokeWidth={1.5}
+			size={18}
+			weight="bold"
 		/>
 	</button>
 

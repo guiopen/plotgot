@@ -4,10 +4,10 @@
 	import {backend} from "$lib/wailsjs/go/models"
 	import {createChapter, deleteChapter, renameChapter} from "$lib/stores/chapters.svelte"
 	import {stories} from "$lib/stores/stories.svelte"
-	import ArrowLeft from "@lucide/svelte/icons/arrow-left"
-	import Plus from "@lucide/svelte/icons/plus"
-	import SquarePen from "@lucide/svelte/icons/square-pen"
-	import Trash2 from "@lucide/svelte/icons/trash-2"
+	import ArrowLeftIcon from "phosphor-svelte/lib/ArrowLeftIcon"
+	import PlusIcon from "phosphor-svelte/lib/PlusIcon"
+	import NotePencilIcon from "phosphor-svelte/lib/NotePencilIcon"
+	import TrashIcon from "phosphor-svelte/lib/TrashIcon"
 	import ChapterModal from "./ChapterModal.svelte"
 	import ConfirmationModal from "$lib/ui/ConfirmationModal.svelte"
 
@@ -54,20 +54,20 @@
 			class="back-button"
 			onclick={() => goto("/")}
 		>
-			<ArrowLeft
+			<ArrowLeftIcon
 				class="back-icon"
-				size={20}
-				strokeWidth={1.5}
+				size={18}
+				weight="bold"
 			/>
 		</button>
 		<button
 			class="add-chapter-button"
 			onclick={() => openModal()}
 		>
-			<Plus
+			<PlusIcon
 				class="plus-icon"
-				size={20}
-				strokeWidth={1.5}
+				size={18}
+				weight="bold"
 			/>
 		</button>
 		{#each chapters as chapter (chapter.id)}
@@ -87,9 +87,9 @@
 							openModal(chapter.title, chapter.id)
 						}}
 					>
-						<SquarePen
-							size={18}
-							strokeWidth={1.5}
+						<NotePencilIcon
+							size={22}
+							weight="regular"
 						/>
 					</button>
 					<button
@@ -99,9 +99,9 @@
 							openDeleteConfirmation(chapter.id)
 						}}
 					>
-						<Trash2
-							size={18}
-							strokeWidth={1.5}
+						<TrashIcon
+							size={22}
+							weight="regular"
 						/>
 					</button>
 				</div>
