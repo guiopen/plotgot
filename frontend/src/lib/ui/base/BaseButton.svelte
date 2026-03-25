@@ -16,15 +16,6 @@
 
 <style>
 	button {
-		background: var(--color-paper);
-		color: var(--color-ink);
-		border: var(--default-border);
 		padding: 6px 12px;
-		outline: none;
-	}
-
-	button:hover {
-		background: var(--color-ink);
-		color: var(--color-paper);
 	}
 </style>

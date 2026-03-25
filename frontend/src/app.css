@@ -1,5 +1,6 @@
 @import "modern-normalize/modern-normalize.css";
 
+/* CSS Variables */
 :root {
 	--color-ink: rgb(0, 0, 0);
 	--color-ink-raw: 0 0 0;
@@ -10,13 +11,13 @@
 
 	--default-border: 2px solid var(--color-ink);
 }
-
 [data-theme="dark"] {
 	--color-ink: rgb(255, 255, 255);
 	--color-ink-raw: 255 255 255;
 	--color-paper: rgb(0, 0, 0);
 }
 
+/* Base Styles */
 html,
 body {
 	height: 100%;
@@ -24,9 +25,22 @@ body {
 	font-size: var(--font-size-ui);
 	font-variant-ligatures: none;
 	font-family: "IBM Plex Sans";
-	color: var(--color-ink)
+	color: var(--color-ink);
 }
 
+/* Default Button Style */
+button {
+	background: var(--color-paper);
+	color: var(--color-ink);
+	border: var(--default-border);
+	outline: none;
+}
+button:hover {
+	background: var(--color-ink);
+	color: var(--color-paper);
+}
+
+/* Default Selection Style */
 ::selection {
 	background: var(--color-ink);
 	color: var(--color-paper);
