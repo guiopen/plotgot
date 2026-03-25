@@ -1,7 +1,7 @@
 <script lang="ts">
-	import BaseModal from "./BaseModal.svelte"
+	import BaseModal from "$lib/ui/BaseModal.svelte"
 
-	type ConfirmationModalProps = {
+	type Props = {
 		showModal: boolean
 		message: string
 		confirmLabel: string
@@ -9,7 +9,7 @@
 		onclose: () => void
 	}
 
-	let {showModal, message, confirmLabel, onconfirm, onclose}: ConfirmationModalProps = $props()
+	let {showModal, message, confirmLabel, onconfirm, onclose}: Props = $props()
 </script>
 
 <BaseModal
