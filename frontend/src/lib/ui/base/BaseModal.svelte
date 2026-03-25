@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type {Snippet} from "svelte"
 
-	interface Props {
+	type Props = {
 		showModal: boolean
 		onclose: () => void
 		children?: Snippet
