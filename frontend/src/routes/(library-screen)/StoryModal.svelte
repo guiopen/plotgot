@@ -9,7 +9,7 @@
 		onClose: () => void
 	}
 
-	let {initialTitle, initialDescription, affirmativeLabel, storyID, onClose}: StoryModalProps = $props()
+	const {initialTitle, initialDescription, affirmativeLabel, storyID, onClose}: StoryModalProps = $props()
 	let title = $state(initialTitle)
 	let description = $state(initialDescription)
 	let saving = $state(false)

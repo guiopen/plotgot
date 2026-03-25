@@ -17,7 +17,7 @@
 		onSave?: (content: string) => void
 	}
 
-	let {initialContent = "", onSave = () => {}}: ChapterEditorProps = $props()
+	const {initialContent = "", onSave = () => {}}: ChapterEditorProps = $props()
 
 	let fontSize = $state(20)
 

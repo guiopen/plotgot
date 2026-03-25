@@ -6,7 +6,7 @@
 		onConfirm: (title: string) => Promise<void>
 	}
 
-	let {initialTitle, affirmativeLabel, onClose, onConfirm}: ChapterModalProps = $props()
+	const {initialTitle, affirmativeLabel, onClose, onConfirm}: ChapterModalProps = $props()
 	let title = $state(initialTitle)
 	let saving = $state(false)
 

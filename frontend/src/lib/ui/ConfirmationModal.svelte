@@ -9,7 +9,7 @@
 		onclose: () => void
 	}
 
-	let {showModal, message, confirmLabel, onconfirm, onclose}: Props = $props()
+	const {showModal, message, confirmLabel, onconfirm, onclose}: Props = $props()
 </script>
 
 <BaseModal
