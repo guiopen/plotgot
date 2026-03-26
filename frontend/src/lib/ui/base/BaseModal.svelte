@@ -4,7 +4,7 @@
 	type Props = {
 		showModal: boolean
 		onclose: () => void
-		children?: Snippet
+		children: Snippet
 	}
 	const {showModal, onclose, children}: Props = $props()
 
@@ -19,7 +19,7 @@
 	bind:this={dialog}
 	{onclose}
 >
-	{@render children?.()}
+	{@render children()}
 </dialog>
 
 <style>
