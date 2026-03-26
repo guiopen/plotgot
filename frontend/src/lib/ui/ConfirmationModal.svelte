@@ -36,12 +36,12 @@
 <style>
 	.main-container {
 		background: var(--color-paper);
-		border: 2px solid var(--color-ink);
-		padding: 16px;
+		border: var(--default-border);
 		display: grid;
+		padding: 16px;
 		gap: 16px;
 		width: 90vw;
-		max-width: 400px;
+		max-width: 420px;
 	}
 
 	.buttons-container {
