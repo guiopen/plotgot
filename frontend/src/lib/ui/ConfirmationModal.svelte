@@ -1,6 +1,5 @@
 <script lang="ts">
 	import BaseModal from "$lib/ui/base/BaseModal.svelte"
-	import TextButton from "$lib/ui/TextButton.svelte"
 
 	type Props = {
 		showModal: boolean
@@ -17,18 +16,24 @@
 	{onclose}
 >
 	<div class="main-container">
-		<div class="message">
+		<p class="message">
 			{message}
-		</div>
+		</p>
 		<div class="buttons-container">
-			<TextButton
-				text="Cancel"
+			<button
+				class="text-button"
+				type="button"
 				onclick={onclose}
-			/>
-			<TextButton
-				text={confirmLabel}
+			>
+				Cancel
+			</button>
+			<button
+				class="text-button"
+				type="button"
 				onclick={onconfirm}
-			/>
+			>
+				{confirmLabel}
+			</button>
 		</div>
 	</div>
 </BaseModal>
@@ -42,6 +47,10 @@
 		gap: 16px;
 		width: 90vw;
 		max-width: 420px;
+	}
+
+	.message {
+		margin: 0;
 	}
 
 	.buttons-container {
