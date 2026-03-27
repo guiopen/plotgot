@@ -1,0 +1,25 @@
+html,
+body {
+	height: 100%;
+	font-synthesis: none;
+	font-size: var(--font-size-ui);
+	font-variant-ligatures: none;
+	font-family: "IBM Plex Sans";
+	color: var(--color-ink);
+}
+
+button {
+	background: var(--color-paper);
+	color: var(--color-ink);
+	border: var(--default-border);
+	outline: none;
+}
+button:hover {
+	background: var(--color-ink);
+	color: var(--color-paper);
+}
+
+::selection {
+	background: var(--color-ink);
+	color: var(--color-paper);
+}

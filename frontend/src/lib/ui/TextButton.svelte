@@ -6,14 +6,9 @@
 </script>
 
 <button
+	class="text-button"
 	type="button"
 	{...rest}
 >
 	{text}
 </button>
-
-<style>
-	button {
-		padding: 6px 12px;
-	}
-</style>
