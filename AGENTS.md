@@ -4,26 +4,27 @@ Plotgot is a desktop application designed for writers to create, manage, and wri
 
 ## Architecture & Integration Details
 
-- **Wails OS Interaction:** The frontend interacts with the OS through the Wails runtime, available at `frontend/src/lib/wailsjs/runtime`.
-- **Backend API:** Go backend functions are exposed to the frontend as asynchronous functions at `frontend/src/lib/wailsjs/go`.
+- **Wails OS Interaction:** The frontend interacts with the OS through the Wails runtime, available at `frontend/src/lib/wailsjs/runtime/`.
+- **Backend API:** Go backend functions are exposed to the frontend as asynchronous functions at `frontend/src/lib/wailsjs/go/`.
 - **Data Models:** Backend data structures and types are generated and available to the frontend at `frontend/src/lib/wailsjs/go/models.ts`.
-- **State Management & Persistence:** Data is persisted to the user's filesystem. The frontend accesses and mutates this data through centralized Svelte stores located at `frontend/src/lib/stores`.
-- **UI & Styling:** The application uses a minimalistic two-color palette (`--color-ink` for text/foreground, `--color-paper` for backgrounds) and the IBM Plex font family (Mono, Sans, Serif). Global styles and variables are defined in `frontend/src/app.css`.
+- **State Management & Persistence:** Data is persisted to the user's filesystem. The frontend accesses and mutates this data through centralized Svelte stores located at `frontend/src/lib/stores/`.
+- **UI & Styling:** The application uses a minimalistic two-color palette (`--color-ink` for text/foreground, `--color-paper` for backgrounds) and the IBM Plex font family (Mono, Sans, Serif). Global styles and variables are defined in their respective files at `frontend/src/css/`.
 
 ## Svelte 5 Guidelines
 
 - **Reactivity Only When Necessary:** Standard JavaScript variables (`let`, `const`) and inline calculations are highly performant in Svelte and should be your default. Unlike React, you do not need to wrap everything in state. Reserve `$state`, `$derived`, and `$effect` for data that must trigger a UI update when it changes.
-- **State Consolidation & Smart Props:** Avoid cluttering parent components with excessive `$state` variables just to orchestrate children or modals (e.g., do not create multiple state variables for titles, descriptions, and IDs just to pass them down). Prioritize passing data via function parameters and component props rather than relying on shared `$state`.
+- **State Consolidation & Smart Props:** Avoid cluttering parent components with excessive `$state` variables just to orchestrate children or modals. Prioritize passing data via function parameters and component props rather than relying on shared `$state`.
 - **Deep Reactivity & Direct Mutation:** Svelte 5's `$state` uses JavaScript Proxies, meaning plain objects and arrays are deeply reactive by default. You do not need to use spread operators to clone entire objects/arrays just to trigger a re-render. Instead, mutate the state directly at any depth.
 
 ## TypeScript Guidelines
 
-- **Function Declarations:** Always use the `function` keyword for named functions (e.g., `function doSomething() { ... }`). Avoid assigning arrow functions to variables for standard functions, though inline arrow functions are acceptable for callbacks.
+- **Function Declarations:** Always use the `function` keyword for named functions. Avoid assigning arrow functions to variables for standard functions, though inline arrow functions are acceptable for callbacks.
 - **Module Pattern over Classes:** Do not use ES6 `class` syntax for object orientation. If encapsulation or stateful objects are needed, use the Module Pattern (returning objects with methods that leverage closures). Reference `frontend/src/lib/stores/stories.svelte.ts` for the standard implementation style.
 - **Fail-Fast Principle ("Let it crash"):** Do not swallow errors or use excessive defensive programming. If the application encounters an inconsistent or unexpected state (e.g., trying to access a value that should absolutely exist but is `undefined`), it is better to propagate the error than masking it with `if` checks or optional chaining.
 
 ## CSS Guidelines
 
-- **Vanilla CSS:** All component styling must be done using standard CSS inside Svelte's `<style>` tags. Rely heavily on the CSS variables defined in `app.css`.
+- **Vanilla CSS:** All component styling must be done using standard CSS inside Svelte's `<style>` tags. Rely heavily on the CSS variables defined in `frontend/src/css/variables.css`.
 - **Scoped CSS & Direct Tag Styling:** Svelte's `<style>` tags are inherently scoped to the component. Take advantage of this by styling HTML elements directly when they are the only ones of their kind in the file.
 - **Rule Consolidation & Minimal Selectors:** Keep CSS flat. Avoid generating separate pseudo-class selectors to override default browser behaviors if the property can simply be added to the base selector. Only create state-specific selectors when you explicitly need a visual change for that state.
+- **No Useless CSS:** Do not define CSS classes or selectors in the `<style>` block that are absent from the markup. Conversely, do not apply `class` attributes to HTML elements if the class is not defined. Do not repeat properties already handled by global styles, and never write redundant declarations (e.g., adding `display: block` to a `div`).
