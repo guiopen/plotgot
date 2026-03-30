@@ -33,7 +33,6 @@
 			onclick={() => openModal()}
 		>
 			<PlusIcon
-				class="plus-icon"
 				size={18}
 				weight="bold"
 			/>
@@ -112,7 +111,6 @@
 
 	.add-story-button {
 		align-self: flex-end;
-		background: var(--color-paper);
 		border: 2px solid var(--color-ink);
 		width: 25px;
 		height: 25px;

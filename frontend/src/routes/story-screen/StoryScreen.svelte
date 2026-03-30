@@ -55,7 +55,6 @@
 			onclick={() => goto("/")}
 		>
 			<ArrowLeftIcon
-				class="back-icon"
 				size={18}
 				weight="bold"
 			/>
@@ -65,7 +64,6 @@
 			onclick={() => openModal()}
 		>
 			<PlusIcon
-				class="plus-icon"
 				size={18}
 				weight="bold"
 			/>

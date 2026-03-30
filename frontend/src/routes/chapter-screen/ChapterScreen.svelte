@@ -16,7 +16,6 @@
 		onclick={() => goto("/story-screen", {state: {storyID}})}
 	>
 		<ArrowLeftIcon
-			class="back-icon"
 			size={18}
 			weight="bold"
 		/>
@@ -38,18 +37,11 @@
 	}
 
 	.back-button {
-		align-self: flex-start;
-		background: var(--color-paper);
 		border: 2px solid var(--color-ink);
 		width: 25px;
 		height: 25px;
 		display: grid;
 		place-content: center;
 		margin: 16px 16px 0;
-	}
-
-	.back-button:hover {
-		background-color: var(--color-ink);
-		color: var(--color-paper);
 	}
 </style>
