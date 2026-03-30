@@ -108,7 +108,6 @@
 
 	.editorContainer :global(.cm-editor) {
 		height: 100%;
-		background-color: var(--color-paper);
 	}
 
 	.editorContainer :global(.cm-editor.cm-focused) {

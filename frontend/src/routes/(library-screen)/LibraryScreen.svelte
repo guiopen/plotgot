@@ -101,7 +101,6 @@
 <style>
 	.main-container {
 		height: 100%;
-		background-color: var(--color-paper);
 	}
 
 	.list-container {
@@ -127,7 +126,6 @@
 	}
 
 	.story-item {
-		background-color: var(--color-paper);
 		border: 2px solid var(--color-ink);
 		height: 30px;
 		color: var(--color-ink);

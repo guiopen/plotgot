@@ -5,6 +5,7 @@ body {
 	font-size: var(--font-size-ui);
 	font-variant-ligatures: none;
 	font-family: "IBM Plex Sans";
+	background-color: var(--color-paper);
 	color: var(--color-ink);
 }
 

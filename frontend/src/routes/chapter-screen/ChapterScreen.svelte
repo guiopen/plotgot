@@ -33,7 +33,6 @@
 <style>
 	.main-container {
 		height: 100%;
-		background-color: var(--color-paper);
 		display: flex;
 		flex-direction: column;
 	}
