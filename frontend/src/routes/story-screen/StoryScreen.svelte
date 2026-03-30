@@ -48,90 +48,84 @@
 	}
 </script>
 
-<div class="main-container">
-	<div class="list-container">
-		<button
-			class="back-button"
-			onclick={() => goto("/")}
+<div class="list-container">
+	<button
+		class="back-button"
+		onclick={() => goto("/")}
+	>
+		<ArrowLeftIcon
+			size={18}
+			weight="bold"
+		/>
+	</button>
+	<button
+		class="add-chapter-button"
+		onclick={() => openModal()}
+	>
+		<PlusIcon
+			size={18}
+			weight="bold"
+		/>
+	</button>
+	{#each chapters as chapter (chapter.id)}
+		<div
+			class="chapter-item"
+			role="button"
+			tabindex="0"
+			onclick={() => goto("/chapter-screen", {state: {storyID, chapterID: chapter.id}})}
+			onkeydown={e => e.key === "Enter" && goto("/chapter-screen", {state: {storyID, chapterID: chapter.id}})}
 		>
-			<ArrowLeftIcon
-				size={18}
-				weight="bold"
-			/>
-		</button>
-		<button
-			class="add-chapter-button"
-			onclick={() => openModal()}
-		>
-			<PlusIcon
-				size={18}
-				weight="bold"
-			/>
-		</button>
-		{#each chapters as chapter (chapter.id)}
-			<div
-				class="chapter-item"
-				role="button"
-				tabindex="0"
-				onclick={() => goto("/chapter-screen", {state: {storyID, chapterID: chapter.id}})}
-				onkeydown={e => e.key === "Enter" && goto("/chapter-screen", {state: {storyID, chapterID: chapter.id}})}
-			>
-				<div class="chapter-title">{chapter.title}</div>
-				<div class="chapter-actions">
-					<button
-						class="chapter-action-button"
-						onclick={e => {
-							e.stopPropagation()
-							openModal(chapter.title, chapter.id)
-						}}
-					>
-						<NotePencilIcon
-							size={22}
-							weight="regular"
-						/>
-					</button>
-					<button
-						class="chapter-action-button"
-						onclick={e => {
-							e.stopPropagation()
-							openDeleteConfirmation(chapter.id)
-						}}
-					>
-						<TrashIcon
-							size={22}
-							weight="regular"
-						/>
-					</button>
-				</div>
+			<div class="chapter-title">{chapter.title}</div>
+			<div class="chapter-actions">
+				<button
+					class="chapter-action-button"
+					onclick={e => {
+						e.stopPropagation()
+						openModal(chapter.title, chapter.id)
+					}}
+				>
+					<NotePencilIcon
+						size={22}
+						weight="regular"
+					/>
+				</button>
+				<button
+					class="chapter-action-button"
+					onclick={e => {
+						e.stopPropagation()
+						openDeleteConfirmation(chapter.id)
+					}}
+				>
+					<TrashIcon
+						size={22}
+						weight="regular"
+					/>
+				</button>
 			</div>
-		{/each}
-	</div>
-
-	{#if modalContext}
-		<ChapterModal
-			initialTitle={modalContext.title}
-			affirmativeLabel={modalContext.id ? "Rename" : "Create"}
-			onConfirm={handleModalConfirm}
-			onClose={() => (modalContext = null)}
-		/>
-	{/if}
-
-	{#if deleteChapterID}
-		<ConfirmationModal
-			showModal={true}
-			message="Are you sure you want to delete this chapter?"
-			confirmLabel="Delete"
-			onclose={() => (deleteChapterID = null)}
-			onconfirm={confirmDelete}
-		/>
-	{/if}
+		</div>
+	{/each}
 </div>
 
-<style>
-	.main-container {
-		height: 100%;
-	}
+{#if modalContext}
+	<ChapterModal
+		initialTitle={modalContext.title}
+		affirmativeLabel={modalContext.id ? "Rename" : "Create"}
+		onConfirm={handleModalConfirm}
+		onClose={() => (modalContext = null)}
+	/>
+{/if}
 
+{#if deleteChapterID}
+	<ConfirmationModal
+		showModal={true}
+		message="Are you sure you want to delete this chapter?"
+		confirmLabel="Delete"
+		onclose={() => (deleteChapterID = null)}
+		onconfirm={confirmDelete}
+	/>
+{/if}
+
+<style>
 	.list-container {
 		display: flex;
 		flex-direction: column;

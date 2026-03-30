@@ -26,82 +26,76 @@
 	}
 </script>
 
-<div class="main-container">
-	<div class="list-container">
-		<button
-			class="add-story-button"
-			onclick={() => openModal()}
+<div class="list-container">
+	<button
+		class="add-story-button"
+		onclick={() => openModal()}
+	>
+		<PlusIcon
+			size={18}
+			weight="bold"
+		/>
+	</button>
+	{#each Object.entries(stories.all) as [storyID, story] (storyID)}
+		<div
+			class="story-item"
+			role="button"
+			tabindex="0"
+			onclick={() => navigateToStory(storyID)}
+			onkeydown={e => e.key === "Enter" && navigateToStory(storyID)}
 		>
-			<PlusIcon
-				size={18}
-				weight="bold"
-			/>
-		</button>
-		{#each Object.entries(stories.all) as [storyID, story] (storyID)}
-			<div
-				class="story-item"
-				role="button"
-				tabindex="0"
-				onclick={() => navigateToStory(storyID)}
-				onkeydown={e => e.key === "Enter" && navigateToStory(storyID)}
-			>
-				<div class="story-title">{story.title}</div>
-				<div class="story-actions">
-					<button
-						class="story-action-button"
-						onclick={e => {
-							e.stopPropagation()
-							openModal(story.title, story.description, storyID)
-						}}
-					>
-						<NotePencilIcon
-							size={22}
-							weight="regular"
-						/>
-					</button>
-					<button
-						class="story-action-button"
-						onclick={e => {
-							e.stopPropagation()
-							deleteStoryID = storyID
-						}}
-					>
-						<TrashIcon
-							size={22}
-							weight="regular"
-						/>
-					</button>
-				</div>
+			<div class="story-title">{story.title}</div>
+			<div class="story-actions">
+				<button
+					class="story-action-button"
+					onclick={e => {
+						e.stopPropagation()
+						openModal(story.title, story.description, storyID)
+					}}
+				>
+					<NotePencilIcon
+						size={22}
+						weight="regular"
+					/>
+				</button>
+				<button
+					class="story-action-button"
+					onclick={e => {
+						e.stopPropagation()
+						deleteStoryID = storyID
+					}}
+				>
+					<TrashIcon
+						size={22}
+						weight="regular"
+					/>
+				</button>
 			</div>
-		{/each}
-	</div>
-
-	{#if modalContext}
-		<StoryModal
-			initialTitle={modalContext.title}
-			initialDescription={modalContext.description}
-			storyID={modalContext.id}
-			affirmativeLabel={modalContext.id ? "Update" : "Create"}
-			onClose={() => (modalContext = null)}
-		/>
-	{/if}
-
-	{#if deleteStoryID}
-		<ConfirmationModal
-			showModal={true}
-			message="Are you sure you want to delete this story?"
-			confirmLabel="Delete"
-			onclose={() => (deleteStoryID = null)}
-			onconfirm={confirmDelete}
-		/>
-	{/if}
+		</div>
+	{/each}
 </div>
 
-<style>
-	.main-container {
-		height: 100%;
-	}
+{#if modalContext}
+	<StoryModal
+		initialTitle={modalContext.title}
+		initialDescription={modalContext.description}
+		storyID={modalContext.id}
+		affirmativeLabel={modalContext.id ? "Update" : "Create"}
+		onClose={() => (modalContext = null)}
+	/>
+{/if}
 
+{#if deleteStoryID}
+	<ConfirmationModal
+		showModal={true}
+		message="Are you sure you want to delete this story?"
+		confirmLabel="Delete"
+		onclose={() => (deleteStoryID = null)}
+		onconfirm={confirmDelete}
+	/>
+{/if}
+
+<style>
 	.list-container {
 		display: flex;
 		flex-direction: column;
