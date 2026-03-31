@@ -3,7 +3,7 @@
 	import "../css/variables.css"
 	import "../css/fonts.css"
 	import "../css/base.css"
-	import "../css/components.css"
+	import "../css/classes.css"
 
 	const {children} = $props()
 </script>

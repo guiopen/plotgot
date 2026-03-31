@@ -16,19 +16,19 @@
 	{onclose}
 >
 	<div class="main-container">
-		<p class="message">
+		<p class="message selectable">
 			{message}
 		</p>
 		<div class="buttons-container">
 			<button
-				class="text-button"
+				class="padding-6-12"
 				type="button"
 				onclick={onclose}
 			>
 				Cancel
 			</button>
 			<button
-				class="text-button"
+				class="padding-6-12"
 				type="button"
 				onclick={onconfirm}
 			>
