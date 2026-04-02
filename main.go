@@ -13,14 +13,13 @@ import (
 var assets embed.FS
 
 func main() {
-	// Create an instance of the app structure
 	app := backend.NewApp()
 
-	// Create application with options
 	err := wails.Run(&options.App{
-		Title:  "Plotgot",
-		Width:  1024,
-		Height: 768,
+		Title:     "Plotgot",
+		Width:     1024,
+		Height:    768,
+		Frameless: true,
 		AssetServer: &assetserver.Options{
 			Assets: assets,
 		},

@@ -10,24 +10,32 @@
 	const contentPromise = loadChapter(storyID, chapterID)
 </script>
 
-<button
-	class="back-button"
-	onclick={() => goto("/story-screen", {state: {storyID}})}
->
-	<ArrowLeftIcon
-		size={18}
-		weight="bold"
-	/>
-</button>
+<div class="main-container">
+	<button
+		class="back-button"
+		onclick={() => goto("/story-screen", {state: {storyID}})}
+	>
+		<ArrowLeftIcon
+			size={18}
+			weight="bold"
+		/>
+	</button>
 
-{#await contentPromise then content}
-	<ChapterEditor
-		initialContent={content}
-		onSave={text => saveChapter(storyID, chapterID, text)}
-	/>
-{/await}
+	{#await contentPromise then content}
+		<ChapterEditor
+			initialContent={content}
+			onSave={text => saveChapter(storyID, chapterID, text)}
+		/>
+	{/await}
+</div>
 
 <style>
+	.main-container {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+	}
+
 	.back-button {
 		border: 2px solid var(--color-ink);
 		width: 25px;
