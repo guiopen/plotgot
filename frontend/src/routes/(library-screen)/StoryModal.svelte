@@ -1,5 +1,5 @@
 <script lang="ts">
-	import {createStory, updateStoryDetails} from "$lib/stores/stories.svelte"
+	import {createStory, updateStoryDetails} from "$lib/data/stories.svelte"
 
 	type StoryModalProps = {
 		initialTitle: string

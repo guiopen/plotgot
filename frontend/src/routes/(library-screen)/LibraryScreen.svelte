@@ -1,6 +1,6 @@
 <script lang="ts">
 	import {goto} from "$app/navigation"
-	import {stories, deleteStory} from "$lib/stores/stories.svelte"
+	import {stories, deleteStory} from "$lib/data/stories.svelte"
 	import PlusIcon from "phosphor-svelte/lib/PlusIcon"
 	import NotePencilIcon from "phosphor-svelte/lib/NotePencilIcon"
 	import TrashIcon from "phosphor-svelte/lib/TrashIcon"

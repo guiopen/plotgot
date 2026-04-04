@@ -7,7 +7,7 @@ Plotgot is a desktop application designed for writers to create, manage, and wri
 - **Wails OS Interaction:** The frontend interacts with the OS through the Wails runtime, available at `frontend/src/lib/wailsjs/runtime/`.
 - **Backend API:** Go backend functions are exposed to the frontend as asynchronous functions at `frontend/src/lib/wailsjs/go/`.
 - **Data Models:** Backend data structures and types are generated and available to the frontend at `frontend/src/lib/wailsjs/go/models.ts`.
-- **State Management & Persistence:** Data is persisted to the user's filesystem. The frontend accesses and mutates this data through centralized Svelte stores located at `frontend/src/lib/stores/`.
+- **State Management & Persistence:** Data is persisted to the user's filesystem. The frontend accesses and mutates this data through centralized `$state` objects and helper functions located at `frontend/src/lib/data/`.
 - **UI & Styling:** The application uses a minimalistic two-color palette (`--color-ink` for text/foreground, `--color-paper` for backgrounds) and the IBM Plex font family (Mono, Sans, Serif). Global styles and variables are defined in their respective files at `frontend/src/css/`.
 
 ## Svelte 5 Guidelines
@@ -19,7 +19,7 @@ Plotgot is a desktop application designed for writers to create, manage, and wri
 ## TypeScript Guidelines
 
 - **Function Declarations:** Always use the `function` keyword for named functions. Avoid assigning arrow functions to variables for standard functions, though inline arrow functions are acceptable for callbacks.
-- **Module Pattern over Classes:** Do not use ES6 `class` syntax for object orientation. If encapsulation or stateful objects are needed, use the Module Pattern (returning objects with methods that leverage closures). Reference `frontend/src/lib/stores/stories.svelte.ts` for the standard implementation style.
+- **Module Pattern over Classes:** Do not use ES6 `class` syntax for object orientation. If encapsulation or stateful objects are needed, use the Module Pattern (returning objects with methods that leverage closures). Reference `frontend/src/lib/data/stories.svelte.ts` for the standard implementation style.
 - **Fail-Fast Principle ("Let it crash"):** Do not swallow errors or use excessive defensive programming. If the application encounters an inconsistent or unexpected state (e.g., trying to access a value that should absolutely exist but is `undefined`), it is better to propagate the error than masking it with `if` checks or optional chaining.
 
 ## CSS Guidelines

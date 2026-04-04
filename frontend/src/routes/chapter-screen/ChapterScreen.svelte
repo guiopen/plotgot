@@ -2,7 +2,7 @@
 	import {goto} from "$app/navigation"
 	import {page} from "$app/state"
 	import ArrowLeftIcon from "phosphor-svelte/lib/ArrowLeftIcon"
-	import {loadChapter, saveChapter} from "$lib/stores/chapters.svelte"
+	import {loadChapter, saveChapter} from "$lib/data/chapters.svelte"
 	import ChapterEditor from "./chapter-editor/ChapterEditor.svelte"
 
 	const {storyID, chapterID} = page.state as {storyID: string; chapterID: string}
