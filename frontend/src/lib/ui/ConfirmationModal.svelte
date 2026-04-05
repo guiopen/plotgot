@@ -11,10 +11,7 @@
 	const {showModal, message, confirmLabel, onconfirm, onclose}: Props = $props()
 </script>
 
-<BaseModal
-	{showModal}
-	{onclose}
->
+<BaseModal {showModal}>
 	<div class="main-container">
 		<p class="message selectable">
 			{message}

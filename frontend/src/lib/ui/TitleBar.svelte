@@ -44,7 +44,8 @@
 <style>
 	.titlebar {
 		display: flex;
-		height: 32px;
+		z-index: 3;
+		height: var(--titlebar-height);
 		background-color: var(--color-paper);
 		border-bottom: var(--default-border);
 	}

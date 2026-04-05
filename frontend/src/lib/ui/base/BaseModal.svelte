@@ -3,32 +3,30 @@
 
 	type Props = {
 		showModal: boolean
-		onclose: () => void
 		children: Snippet
 	}
-	const {showModal, onclose, children}: Props = $props()
-
-	let dialog: HTMLDialogElement
-
-	$effect(() => {
-		showModal ? dialog.showModal() : dialog.close()
-	})
+	const {showModal, children}: Props = $props()
 </script>
 
-<dialog
-	bind:this={dialog}
-	{onclose}
->
-	{@render children()}
-</dialog>
+{#if showModal}
+	<div class="backdrop flex-center">
+		<dialog>
+			{@render children()}
+		</dialog>
+	</div>
+{/if}
 
 <style>
-	dialog {
-		padding: 0;
-		border: 0;
+	.backdrop {
+		position: fixed;
+		z-index: 2;
+		inset: var(--titlebar-height) 0 0 0;
+		background: var(--color-backdrop);
 	}
 
-	dialog::backdrop {
-		background: rgb(var(--color-ink-raw) / 0.5);
+	dialog {
+		display: block;
+		padding: 0;
+		border: 0;
 	}
 </style>

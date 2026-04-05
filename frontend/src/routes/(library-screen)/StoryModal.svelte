@@ -67,7 +67,7 @@
 		inset: 0;
 		display: grid;
 		place-items: center;
-		background: rgb(var(--color-ink-raw) / 0.5);
+		background: var(--color-backdrop);
 		z-index: 1000;
 	}
 

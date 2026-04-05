@@ -1,15 +1,17 @@
 :root {
 	--color-paper: rgb(255 255 255);
 	--color-ink: rgb(0 0 0);
-	--color-ink-raw: 0 0 0;
+	--color-backdrop: rgb(0 0 0 / 0.5);
 
 	--font-size-ui: 18px;
 	--font-size-editor: 20px;
 
 	--default-border: 2px solid var(--color-ink);
+
+	--titlebar-height: 32px;
 }
 [data-theme="dark"] {
 	--color-paper: rgb(0 0 0);
 	--color-ink: rgb(255 255 255);
-	--color-ink-raw: 255 255 255;
+	--color-backdrop: rgb(255 255 255 / 0.5);
 }
