@@ -1,4 +1,7 @@
-Setup:
+NOTICE:
+This is a prototype of a writing app, and its development is currently paused in favor of https://github.com/guiopen/auto-scanlator (my graduation thesis), the wails local backend is mostly finished, but the frontend is a vibecoded mess for the most part. I will get back to this projec once I finish my degree.
+
+Set:
   - Install golang 1.25
   - Install node 22
   - Install wails with `go install github.com/wailsapp/wails/v2/cmd/wails@latest`
