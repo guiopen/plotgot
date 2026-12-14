@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=Plotgot
+Comment=A desktop application for writers to create, manage and write their stories.
+# The Exec line includes %u to pass the URL to the application
+Exec=/usr/local/bin/plotgot %u
+Terminal=false
+Type=Application
+Icon=plotgot
+Categories=Utility;
+StartupWMClass=plotgot
+
+ 

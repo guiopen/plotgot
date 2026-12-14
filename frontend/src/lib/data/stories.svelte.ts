@@ -1,37 +1,36 @@
-import {CreateStory, DeleteStory, LoadStories, UpdateStoryDetails} from "$lib/wailsjs/go/backend/App"
-import {backend} from "$lib/wailsjs/go/models"
+import {StoryService, type StoryMetadata} from "../../../bindings/plotgot/backend/index"
 
-let _stories = $state<Record<string, backend.StoryMetadata>>({})
+let _stories = $state<Record<string, StoryMetadata>>({})
 
 export const stories = {
-	get all(): Readonly<Record<string, backend.StoryMetadata>> {
+	get all(): Readonly<Record<string, StoryMetadata>> {
 		return _stories
 	},
 }
 
 export async function loadStories() {
-	_stories = await LoadStories()
+	_stories = ((await StoryService.LoadStories()) ?? {}) as Record<string, StoryMetadata>
 }
 
 export async function createStory(title: string, description: string) {
-	const storyID = await CreateStory(title, description)
-	_stories[storyID] = new backend.StoryMetadata({
+	const storyID = await StoryService.CreateStory(title, description)
+	_stories[storyID] = {
 		title,
 		description,
 		chapters: [],
-	})
+	}
 }
 
 export async function deleteStory(storyID: string) {
-	await DeleteStory(storyID)
+	await StoryService.DeleteStory(storyID)
 	delete _stories[storyID]
 }
 
 export async function updateStoryDetails(storyID: string, title: string, description: string) {
-	await UpdateStoryDetails(storyID, title, description)
-	_stories[storyID] = new backend.StoryMetadata({
+	await StoryService.UpdateStoryDetails(storyID, title, description)
+	_stories[storyID] = {
 		title,
 		description,
 		chapters: _stories[storyID].chapters,
-	})
+	}
 }

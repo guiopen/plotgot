@@ -1,4 +1,5 @@
 <script lang="ts">
+	import "@wailsio/runtime"
 	import "modern-normalize/modern-normalize.css"
 	import "../css/variables.css"
 	import "../css/fonts.css"

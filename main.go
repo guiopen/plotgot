@@ -2,36 +2,41 @@ package main
 
 import (
 	"embed"
+	"log"
+
 	"plotgot/backend"
 
-	"github.com/wailsapp/wails/v2"
-	"github.com/wailsapp/wails/v2/pkg/options"
-	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
+	"github.com/wailsapp/wails/v3/pkg/application"
 )
 
-//go:embed all:frontend/build
+//go:embed all:frontend/dist
 var assets embed.FS
 
 func main() {
-	app := backend.NewApp()
-
-	err := wails.Run(&options.App{
-		Title:     "Plotgot",
-		Width:     1024,
-		Height:    768,
-		Frameless: true,
-		AssetServer: &assetserver.Options{
-			Assets: assets,
+	app := application.New(application.Options{
+		Name: "Plotgot",
+		Assets: application.AssetOptions{
+			Handler: application.AssetFileServerFS(assets),
 		},
-		BackgroundColour: &options.RGBA{R: 27, G: 38, B: 54, A: 1},
-		OnStartup:        app.Startup,
-		//OnShutdown:       app.Shutdown,
-		Bind: []any{
-			app,
+		Mac: application.MacOptions{
+			ApplicationShouldTerminateAfterLastWindowClosed: true,
 		},
 	})
 
-	if err != nil {
-		println("Error:", err.Error())
+	app.RegisterService(application.NewService(&backend.StoryService{}))
+	app.RegisterService(application.NewService(backend.NewChapterService(app.Logger)))
+	app.RegisterService(application.NewService(&backend.SettingsService{}))
+
+	app.Window.NewWithOptions(application.WebviewWindowOptions{
+		Title:            "Plotgot",
+		Width:            1024,
+		Height:           768,
+		Frameless:        true,
+		BackgroundColour: application.NewRGB(27, 38, 54),
+		URL:              "/",
+	})
+
+	if err := app.Run(); err != nil {
+		log.Fatal(err)
 	}
 }

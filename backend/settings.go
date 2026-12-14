@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 )
 
+type SettingsService struct{}
+
 func getSettingsPath() (string, error) {
 	dir, err := os.UserConfigDir()
 	if err != nil {
@@ -14,7 +16,7 @@ func getSettingsPath() (string, error) {
 	return filepath.Join(dir, AppName, "settings.json"), nil
 }
 
-func (a *App) LoadSettings() (string, error) {
+func (s *SettingsService) LoadSettings() (string, error) {
 	path, err := getSettingsPath()
 	if err != nil {
 		return "", err
@@ -28,7 +30,7 @@ func (a *App) LoadSettings() (string, error) {
 	return string(content), nil
 }
 
-func (a *App) SaveSettings(data string) error {
+func (s *SettingsService) SaveSettings(data string) error {
 	path, err := getSettingsPath()
 	if err != nil {
 		return err

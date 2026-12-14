@@ -12,6 +12,8 @@ import (
 
 const MetadataFileName = "metadata.json"
 
+type StoryService struct{}
+
 var metadataLocks [8]sync.Mutex
 
 type StoryMetadata struct {
@@ -82,7 +84,7 @@ func getMetadataMutex(storyID string) *sync.Mutex {
 	return &metadataLocks[index]
 }
 
-func (a *App) CreateStory(title string, description string) (string, error) {
+func (s *StoryService) CreateStory(title string, description string) (string, error) {
 	if title == "" {
 		return "", errEmptyTitle
 	}
@@ -112,7 +114,7 @@ func (a *App) CreateStory(title string, description string) (string, error) {
 	return storyID, nil
 }
 
-func (a *App) DeleteStory(storyID string) error {
+func (s *StoryService) DeleteStory(storyID string) error {
 	if storyID == "" {
 		return errEmptyStoryID
 	}
@@ -129,7 +131,7 @@ func (a *App) DeleteStory(storyID string) error {
 	return os.RemoveAll(storyPath)
 }
 
-func (a *App) LoadStories() (map[string]StoryMetadata, error) {
+func (s *StoryService) LoadStories() (map[string]StoryMetadata, error) {
 	storiesPath, err := getStoriesPath()
 	if err != nil {
 		return nil, err
@@ -162,7 +164,7 @@ func (a *App) LoadStories() (map[string]StoryMetadata, error) {
 	return stories, nil
 }
 
-func (a *App) UpdateStoryDetails(storyID string, title string, description string) error {
+func (s *StoryService) UpdateStoryDetails(storyID string, title string, description string) error {
 	if storyID == "" {
 		return errEmptyStoryID
 	}

@@ -2,13 +2,21 @@ package backend
 
 import (
 	"errors"
+	"log/slog"
 	"os"
 	"path/filepath"
 	"slices"
 
 	"github.com/google/uuid"
-	wailsRuntime "github.com/wailsapp/wails/v2/pkg/runtime"
 )
+
+type ChapterService struct {
+	logger *slog.Logger
+}
+
+func NewChapterService(logger *slog.Logger) *ChapterService {
+	return &ChapterService{logger: logger}
+}
 
 type ChapterListItem struct {
 	ID    string `json:"id"`
@@ -25,7 +33,7 @@ func findChapterIndex(chapters []ChapterListItem, chapterID string) (int, error)
 	return idx, nil
 }
 
-func (a *App) CreateChapter(title string, storyID string) (chapterID string, err error) {
+func (s *ChapterService) CreateChapter(title string, storyID string) (chapterID string, err error) {
 	if title == "" {
 		return "", errEmptyTitle
 	}
@@ -50,7 +58,7 @@ func (a *App) CreateChapter(title string, storyID string) (chapterID string, err
 	defer func() {
 		if err != nil {
 			if removeErr := os.Remove(chapterPath); removeErr != nil {
-				wailsRuntime.LogErrorf(a.ctx, "CreateChapter cleanup failed | Chapter: %s | Original Error: %v | Cleanup Error: %v", chapterID, err, removeErr)
+				s.logger.Error("CreateChapter cleanup failed", "chapter", chapterID, "error", err, "cleanupError", removeErr)
 			}
 		}
 	}()
@@ -77,7 +85,7 @@ func (a *App) CreateChapter(title string, storyID string) (chapterID string, err
 	return chapterID, nil
 }
 
-func (a *App) DeleteChapter(storyID string, chapterID string) error {
+func (s *ChapterService) DeleteChapter(storyID string, chapterID string) error {
 	if storyID == "" {
 		return errEmptyStoryID
 	}
@@ -113,19 +121,19 @@ func (a *App) DeleteChapter(storyID string, chapterID string) error {
 
 	storiesPath, err := getStoriesPath()
 	if err != nil {
-		wailsRuntime.LogErrorf(a.ctx, "DeleteChapter cleanup skipped: failed to get stories path | Story: %s | Chapter: %s | Error: %v", storyID, chapterID, err)
+		s.logger.Error("DeleteChapter cleanup skipped: failed to get stories path", "story", storyID, "chapter", chapterID, "error", err)
 		return nil // Stop here to avoid joining paths with an empty string
 	}
 
 	chapterPath := filepath.Join(storiesPath, storyID, chapterID)
 	if err := os.Remove(chapterPath); err != nil && !errors.Is(err, os.ErrNotExist) {
-		wailsRuntime.LogErrorf(a.ctx, "DeleteChapter orphaned file: failed to delete physical file | Path: %s | Error: %v", chapterPath, err)
+		s.logger.Error("DeleteChapter orphaned file: failed to delete physical file", "path", chapterPath, "error", err)
 	}
 
 	return nil
 }
 
-func (a *App) RenameChapter(storyID string, chapterID string, newTitle string) error {
+func (s *ChapterService) RenameChapter(storyID string, chapterID string, newTitle string) error {
 	if storyID == "" {
 		return errEmptyStoryID
 	}
@@ -154,7 +162,7 @@ func (a *App) RenameChapter(storyID string, chapterID string, newTitle string) e
 	return saveStoryMetadata(storyID, storyMetadata)
 }
 
-func (a *App) LoadChapter(storyID string, chapterID string) (string, error) {
+func (s *ChapterService) LoadChapter(storyID string, chapterID string) (string, error) {
 	if storyID == "" {
 		return "", errEmptyStoryID
 	}
@@ -176,7 +184,7 @@ func (a *App) LoadChapter(storyID string, chapterID string) (string, error) {
 	return string(content), nil
 }
 
-func (a *App) SaveChapter(storyID string, chapterID string, content string) error {
+func (s *ChapterService) SaveChapter(storyID string, chapterID string, content string) error {
 	if storyID == "" {
 		return errEmptyStoryID
 	}

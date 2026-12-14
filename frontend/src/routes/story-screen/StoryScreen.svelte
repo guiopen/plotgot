@@ -1,7 +1,7 @@
 <script lang="ts">
 	import {goto} from "$app/navigation"
 	import {page} from "$app/state"
-	import {backend} from "$lib/wailsjs/go/models"
+	import type {ChapterListItem} from "../../../bindings/plotgot/backend/index"
 	import {createChapter, deleteChapter, renameChapter} from "$lib/data/chapters.svelte"
 	import {stories} from "$lib/data/stories.svelte"
 	import ArrowLeftIcon from "phosphor-svelte/lib/ArrowLeftIcon"
@@ -14,7 +14,7 @@
 	type ModalContext = {title: string; id: string | undefined}
 
 	const storyID = (page.state as {storyID: string}).storyID
-	let chapters = $state<backend.ChapterListItem[]>(stories.all[storyID].chapters)
+	let chapters = $state<ChapterListItem[]>(stories.all[storyID].chapters ?? [])
 	let modalContext = $state<ModalContext | null>(null)
 	let deleteChapterID = $state<string | null>(null)
 
@@ -30,12 +30,10 @@
 		const chapterID = modalContext?.id
 		if (chapterID) {
 			await renameChapter(storyID, chapterID, title)
-			chapters = chapters.map(chapter =>
-				chapter.id === chapterID ? new backend.ChapterListItem({id: chapterID, title}) : chapter,
-			)
+			chapters = chapters.map(chapter => (chapter.id === chapterID ? {id: chapterID, title} : chapter))
 		} else {
 			const newID = await createChapter(title, storyID)
-			chapters = [...chapters, new backend.ChapterListItem({id: newID, title})]
+			chapters = [...chapters, {id: newID, title}]
 		}
 	}
 

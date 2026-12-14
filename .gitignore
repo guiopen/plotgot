@@ -1,8 +1,9 @@
 # artifacts
-package.json.md5
 node_modules/
-wailsjs/
-build/
+frontend/dist
+bin/
+.task/
+.wails/
 .svelte-kit/
 
 # others

@@ -1,12 +1,12 @@
 # Project Context: Plotgot
 
-Plotgot is a desktop application designed for writers to create, manage, and write their stories. It follows a backend-frontend architecture utilizing Wails v2. The backend is written in Go, and the frontend is built with TypeScript using Svelte 5 and SvelteKit.
+Plotgot is a desktop application designed for writers to create, manage, and write their stories. It follows a backend-frontend architecture utilizing Wails v3. The backend is written in Go, and the frontend is built with TypeScript using Svelte 5 and SvelteKit.
 
 ## Architecture & Integration Details
 
-- **Wails OS Interaction:** The frontend interacts with the OS through the Wails runtime, available at `frontend/src/lib/wailsjs/runtime/`.
-- **Backend API:** Go backend functions are exposed to the frontend as asynchronous functions at `frontend/src/lib/wailsjs/go/`.
-- **Data Models:** Backend data structures and types are generated and available to the frontend at `frontend/src/lib/wailsjs/go/models.ts`.
+- **Wails OS Interaction:** The frontend interacts with the OS through the `@wailsio/runtime` package.
+- **Backend API:** Go services are exposed to the frontend as asynchronous functions in the generated bindings at `frontend/bindings/plotgot/backend/` (`StoryService`, `ChapterService`, `SettingsService`).
+- **Data Models:** Backend data structures are generated as TypeScript interfaces and available at `frontend/bindings/plotgot/backend/models.ts`.
 - **State Management & Persistence:** Data is persisted to the user's filesystem. The frontend accesses and mutates this data through centralized `$state` objects and helper functions located at `frontend/src/lib/data/`.
 - **UI & Styling:** The application uses a minimalistic two-color palette (`--color-ink` for text/foreground, `--color-paper` for backgrounds) and the IBM Plex font family (Mono, Sans, Serif). Global styles and variables are defined in their respective files at `frontend/src/css/`.
 

@@ -1,7 +1,6 @@
 package backend
 
 import (
-	"context"
 	"errors"
 	"os"
 	"path/filepath"
@@ -17,22 +16,6 @@ var (
 	errChapterNotFound = errors.New("chapter not found")
 	errMissingMetadata = errors.New("missing metadata")
 )
-
-type App struct {
-	ctx context.Context
-}
-
-func NewApp() *App {
-	return &App{}
-}
-
-// The context is saved so we can call the runtime methods
-func (a *App) Startup(ctx context.Context) {
-	a.ctx = ctx
-}
-
-// This is needed to make wails expose these types to the frontend
-func (a *App) DummyExport(_ StoryMetadata) {}
 
 func writeFileAtomic(filename string, data []byte) error {
 	dir := filepath.Dir(filename)

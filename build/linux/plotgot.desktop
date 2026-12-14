@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=plotgot
+Exec=plotgot
+Icon=plotgot
+Categories=Writing;
+Terminal=false
+Keywords=wails
+Version=1.0
+StartupNotify=false

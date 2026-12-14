@@ -3,7 +3,7 @@
 	import ArrowLeftIcon from "phosphor-svelte/lib/ArrowLeftIcon"
 	import SquareIcon from "phosphor-svelte/lib/SquareIcon"
 	import MinusIcon from "phosphor-svelte/lib/MinusIcon"
-	import {Quit, WindowMinimise, WindowToggleMaximise} from "$lib/wailsjs/runtime/runtime"
+	import {Application, Window} from "@wailsio/runtime"
 </script>
 
 <div class="titlebar">
@@ -15,27 +15,27 @@
 	<div
 		class="draggable-area"
 		style="--wails-draggable:drag"
-		ondblclick={WindowToggleMaximise}
+		ondblclick={Window.ToggleMaximise}
 	>
 		<span class="window-title flex-center">Plotgot</span>
 	</div>
 	<button
 		class="grid-center minimise"
-		onclick={WindowMinimise}
+		onclick={Window.Minimise}
 	>
 		<MinusIcon size={24} />
 	</button>
 
 	<button
 		class="grid-center"
-		onclick={WindowToggleMaximise}
+		onclick={Window.ToggleMaximise}
 	>
 		<!-- Smaller than the others, otherwise it looks too big -->
 		<SquareIcon size={22} />
 	</button>
 	<button
 		class="grid-center"
-		onclick={Quit}
+		onclick={Application.Quit}
 	>
 		<XIcon size={24} />
 	</button>
