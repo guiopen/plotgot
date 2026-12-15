@@ -16,7 +16,7 @@ func getSettingsPath() (string, error) {
 	return filepath.Join(dir, AppName, "settings.json"), nil
 }
 
-func (s *SettingsService) LoadSettings() (string, error) {
+func (settingsService *SettingsService) LoadSettings() (string, error) {
 	path, err := getSettingsPath()
 	if err != nil {
 		return "", err
@@ -30,7 +30,7 @@ func (s *SettingsService) LoadSettings() (string, error) {
 	return string(content), nil
 }
 
-func (s *SettingsService) SaveSettings(data string) error {
+func (settingsService *SettingsService) SaveSettings(data string) error {
 	path, err := getSettingsPath()
 	if err != nil {
 		return err

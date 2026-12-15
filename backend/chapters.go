@@ -24,8 +24,8 @@ type ChapterListItem struct {
 }
 
 func findChapterIndex(chapters []ChapterListItem, chapterID string) (int, error) {
-	idx := slices.IndexFunc(chapters, func(c ChapterListItem) bool {
-		return c.ID == chapterID
+	idx := slices.IndexFunc(chapters, func(chapter ChapterListItem) bool {
+		return chapter.ID == chapterID
 	})
 	if idx == -1 {
 		return -1, errChapterNotFound
@@ -33,7 +33,7 @@ func findChapterIndex(chapters []ChapterListItem, chapterID string) (int, error)
 	return idx, nil
 }
 
-func (s *ChapterService) CreateChapter(title string, storyID string) (chapterID string, err error) {
+func (chapterService *ChapterService) CreateChapter(title string, storyID string) (chapterID string, err error) {
 	if title == "" {
 		return "", errEmptyTitle
 	}
@@ -58,7 +58,7 @@ func (s *ChapterService) CreateChapter(title string, storyID string) (chapterID 
 	defer func() {
 		if err != nil {
 			if removeErr := os.Remove(chapterPath); removeErr != nil {
-				s.logger.Error("CreateChapter cleanup failed", "chapter", chapterID, "error", err, "cleanupError", removeErr)
+				chapterService.logger.Error("CreateChapter cleanup failed", "chapter", chapterID, "error", err, "cleanupError", removeErr)
 			}
 		}
 	}()
@@ -85,7 +85,7 @@ func (s *ChapterService) CreateChapter(title string, storyID string) (chapterID 
 	return chapterID, nil
 }
 
-func (s *ChapterService) DeleteChapter(storyID string, chapterID string) error {
+func (chapterService *ChapterService) DeleteChapter(storyID string, chapterID string) error {
 	if storyID == "" {
 		return errEmptyStoryID
 	}
@@ -121,19 +121,19 @@ func (s *ChapterService) DeleteChapter(storyID string, chapterID string) error {
 
 	storiesPath, err := getStoriesPath()
 	if err != nil {
-		s.logger.Error("DeleteChapter cleanup skipped: failed to get stories path", "story", storyID, "chapter", chapterID, "error", err)
+		chapterService.logger.Error("DeleteChapter cleanup skipped: failed to get stories path", "story", storyID, "chapter", chapterID, "error", err)
 		return nil // Stop here to avoid joining paths with an empty string
 	}
 
 	chapterPath := filepath.Join(storiesPath, storyID, chapterID)
 	if err := os.Remove(chapterPath); err != nil && !errors.Is(err, os.ErrNotExist) {
-		s.logger.Error("DeleteChapter orphaned file: failed to delete physical file", "path", chapterPath, "error", err)
+		chapterService.logger.Error("DeleteChapter orphaned file: failed to delete physical file", "path", chapterPath, "error", err)
 	}
 
 	return nil
 }
 
-func (s *ChapterService) RenameChapter(storyID string, chapterID string, newTitle string) error {
+func (chapterService *ChapterService) RenameChapter(storyID string, chapterID string, newTitle string) error {
 	if storyID == "" {
 		return errEmptyStoryID
 	}
@@ -162,7 +162,7 @@ func (s *ChapterService) RenameChapter(storyID string, chapterID string, newTitl
 	return saveStoryMetadata(storyID, storyMetadata)
 }
 
-func (s *ChapterService) LoadChapter(storyID string, chapterID string) (string, error) {
+func (chapterService *ChapterService) LoadChapter(storyID string, chapterID string) (string, error) {
 	if storyID == "" {
 		return "", errEmptyStoryID
 	}
@@ -184,7 +184,7 @@ func (s *ChapterService) LoadChapter(storyID string, chapterID string) (string, 
 	return string(content), nil
 }
 
-func (s *ChapterService) SaveChapter(storyID string, chapterID string, content string) error {
+func (chapterService *ChapterService) SaveChapter(storyID string, chapterID string, content string) error {
 	if storyID == "" {
 		return errEmptyStoryID
 	}

@@ -71,14 +71,14 @@
 			role="button"
 			tabindex="0"
 			onclick={() => goto("/chapter-screen", {state: {storyID, chapterID: chapter.id}})}
-			onkeydown={e => e.key === "Enter" && goto("/chapter-screen", {state: {storyID, chapterID: chapter.id}})}
+			onkeydown={event => event.key === "Enter" && goto("/chapter-screen", {state: {storyID, chapterID: chapter.id}})}
 		>
 			<div class="chapter-title">{chapter.title}</div>
 			<div class="chapter-actions">
 				<button
 					class="chapter-action-button"
-					onclick={e => {
-						e.stopPropagation()
+					onclick={event => {
+						event.stopPropagation()
 						openModal(chapter.title, chapter.id)
 					}}
 				>
@@ -89,8 +89,8 @@
 				</button>
 				<button
 					class="chapter-action-button"
-					onclick={e => {
-						e.stopPropagation()
+					onclick={event => {
+						event.stopPropagation()
 						openDeleteConfirmation(chapter.id)
 					}}
 				>

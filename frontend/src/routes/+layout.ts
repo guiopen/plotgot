@@ -5,5 +5,5 @@ export const prerender = true
 export const ssr = false
 
 export async function load() {
-	await loadStories().catch(e => LogService.Error(String(e)))
+	await loadStories().catch(err => LogService.Error(String(err)))
 }

@@ -84,7 +84,7 @@ func getMetadataMutex(storyID string) *sync.Mutex {
 	return &metadataLocks[index]
 }
 
-func (s *StoryService) CreateStory(title string, description string) (string, error) {
+func (storyService *StoryService) CreateStory(title string, description string) (string, error) {
 	if title == "" {
 		return "", errEmptyTitle
 	}
@@ -114,7 +114,7 @@ func (s *StoryService) CreateStory(title string, description string) (string, er
 	return storyID, nil
 }
 
-func (s *StoryService) DeleteStory(storyID string) error {
+func (storyService *StoryService) DeleteStory(storyID string) error {
 	if storyID == "" {
 		return errEmptyStoryID
 	}
@@ -131,7 +131,7 @@ func (s *StoryService) DeleteStory(storyID string) error {
 	return os.RemoveAll(storyPath)
 }
 
-func (s *StoryService) LoadStories() (map[string]StoryMetadata, error) {
+func (storyService *StoryService) LoadStories() (map[string]StoryMetadata, error) {
 	storiesPath, err := getStoriesPath()
 	if err != nil {
 		return nil, err
@@ -164,7 +164,7 @@ func (s *StoryService) LoadStories() (map[string]StoryMetadata, error) {
 	return stories, nil
 }
 
-func (s *StoryService) UpdateStoryDetails(storyID string, title string, description string) error {
+func (storyService *StoryService) UpdateStoryDetails(storyID string, title string, description string) error {
 	if storyID == "" {
 		return errEmptyStoryID
 	}

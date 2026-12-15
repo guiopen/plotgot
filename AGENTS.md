@@ -10,6 +10,13 @@ Plotgot is a desktop application designed for writers to create, manage, and wri
 - **State Management & Persistence:** Data is persisted to the user's filesystem. The frontend accesses and mutates this data through centralized `$state` objects and helper functions located at `frontend/src/lib/data/`.
 - **UI & Styling:** The application uses a minimalistic two-color palette (`--color-ink` for text/foreground, `--color-paper` for backgrounds) and the IBM Plex font family (Mono, Sans, Serif). Global styles and variables are defined in their respective files at `frontend/src/css/`.
 
+## Naming Conventions
+
+- **Go Receivers:** Method receivers use the type name in lower camelCase (`storyService`, `chapterService`, `settingsService`), identical across all methods of the type.
+- **Errors:** Error variables are always named `err`, in both Go and TypeScript.
+- **Events:** Variables and parameters representing events are always named `event`, in both Go and TypeScript.
+- **No Single-Letter Variables:** Variable names are never a single letter. The only exception is loop indices (`i`, `j`, `k`).
+
 ## Svelte 5 Guidelines
 
 - **Reactivity Only When Necessary:** Standard JavaScript variables (`let`, `const`) and inline calculations are highly performant in Svelte and should be your default. Unlike React, you do not need to wrap everything in state. Reserve `$state`, `$derived`, and `$effect` for data that must trigger a UI update when it changes.

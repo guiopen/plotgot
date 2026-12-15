@@ -42,14 +42,14 @@
 			role="button"
 			tabindex="0"
 			onclick={() => navigateToStory(storyID)}
-			onkeydown={e => e.key === "Enter" && navigateToStory(storyID)}
+			onkeydown={event => event.key === "Enter" && navigateToStory(storyID)}
 		>
 			<div class="story-title">{story.title}</div>
 			<div class="story-actions">
 				<button
 					class="story-action-button"
-					onclick={e => {
-						e.stopPropagation()
+					onclick={event => {
+						event.stopPropagation()
 						openModal(story.title, story.description, storyID)
 					}}
 				>
@@ -60,8 +60,8 @@
 				</button>
 				<button
 					class="story-action-button"
-					onclick={e => {
-						e.stopPropagation()
+					onclick={event => {
+						event.stopPropagation()
 						deleteStoryID = storyID
 					}}
 				>
