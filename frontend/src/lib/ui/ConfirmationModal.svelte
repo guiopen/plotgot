@@ -1,5 +1,5 @@
 <script lang="ts">
-	import BaseModal from "$lib/ui/base/BaseModal.svelte"
+	import BaseModal from "#lib/ui/base/BaseModal.svelte"
 
 	type Props = {
 		showModal: boolean

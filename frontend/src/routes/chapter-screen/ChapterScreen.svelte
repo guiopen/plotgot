@@ -1,8 +1,9 @@
 <script lang="ts">
 	import {goto} from "$app/navigation"
+	import {resolve} from "$app/paths"
 	import {page} from "$app/state"
 	import ArrowLeftIcon from "phosphor-svelte/lib/ArrowLeftIcon"
-	import {loadChapter, saveChapter} from "$lib/data/chapters.svelte"
+	import {loadChapter, saveChapter} from "#lib/data/chapters.svelte.ts"
 	import ChapterEditor from "./chapter-editor/ChapterEditor.svelte"
 
 	const {storyID, chapterID} = page.state as {storyID: string; chapterID: string}
@@ -13,7 +14,7 @@
 <div class="main-container">
 	<button
 		class="back-button"
-		onclick={() => goto("/story-screen", {state: {storyID}})}
+		onclick={() => goto(resolve("/story-screen"), {state: {storyID}})}
 	>
 		<ArrowLeftIcon
 			size={18}

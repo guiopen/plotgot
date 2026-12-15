@@ -1,11 +1,12 @@
 <script lang="ts">
 	import {goto} from "$app/navigation"
-	import {stories, deleteStory} from "$lib/data/stories.svelte"
+	import {resolve} from "$app/paths"
+	import {stories, deleteStory} from "#lib/data/stories.svelte.ts"
 	import PlusIcon from "phosphor-svelte/lib/PlusIcon"
 	import NotePencilIcon from "phosphor-svelte/lib/NotePencilIcon"
 	import TrashIcon from "phosphor-svelte/lib/TrashIcon"
 	import StoryModal from "./StoryModal.svelte"
-	import ConfirmationModal from "$lib/ui/ConfirmationModal.svelte"
+	import ConfirmationModal from "#lib/ui/ConfirmationModal.svelte"
 
 	type ModalContext = {title: string; description: string; id: string | undefined}
 
@@ -22,7 +23,7 @@
 	}
 
 	function navigateToStory(storyID: string) {
-		goto("/story-screen", {state: {storyID}})
+		goto(resolve("/story-screen"), {state: {storyID}})
 	}
 </script>
 

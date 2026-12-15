@@ -5,7 +5,7 @@
 	import {onMount, onDestroy} from "svelte"
 	import {syntaxHighlighting} from "@codemirror/language"
 	import {searchKeymap} from "@codemirror/search"
-	import clamp from "$lib/utils/clamp"
+	import clamp from "#lib/utils/clamp.ts"
 	import {highlightStyle, plotgotMarkdown} from "./markdownConfiguration"
 
 	const MIN_FONT_SIZE = 12

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import {createStory, updateStoryDetails} from "$lib/data/stories.svelte"
+	import {createStory, updateStoryDetails} from "#lib/data/stories.svelte.ts"
 
 	type StoryModalProps = {
 		initialTitle: string
@@ -41,14 +41,15 @@
 		/>
 		<textarea
 			class="field field-textarea"
-			bind:value={description}
-		></textarea>
+			bind:value={description}></textarea>
 		<div class="actions">
 			<button
 				class="action-button"
 				type="button"
-				onclick={handleCancel}>Cancel</button
+				onclick={handleCancel}
 			>
+				Cancel
+			</button>
 			<button
 				class="action-button action-button-primary"
 				type="button"

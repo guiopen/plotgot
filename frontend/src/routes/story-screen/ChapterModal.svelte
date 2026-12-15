@@ -34,8 +34,10 @@
 			<button
 				class="action-button"
 				type="button"
-				onclick={onClose}>Cancel</button
+				onclick={onClose}
 			>
+				Cancel
+			</button>
 			<button
 				class="action-button action-button-primary"
 				type="button"

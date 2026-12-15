@@ -1,15 +1,16 @@
 <script lang="ts">
 	import {goto} from "$app/navigation"
+	import {resolve} from "$app/paths"
 	import {page} from "$app/state"
 	import type {ChapterListItem} from "../../../bindings/plotgot/backend/index"
-	import {createChapter, deleteChapter, renameChapter} from "$lib/data/chapters.svelte"
-	import {stories} from "$lib/data/stories.svelte"
+	import {createChapter, deleteChapter, renameChapter} from "#lib/data/chapters.svelte.ts"
+	import {stories} from "#lib/data/stories.svelte.ts"
 	import ArrowLeftIcon from "phosphor-svelte/lib/ArrowLeftIcon"
 	import PlusIcon from "phosphor-svelte/lib/PlusIcon"
 	import NotePencilIcon from "phosphor-svelte/lib/NotePencilIcon"
 	import TrashIcon from "phosphor-svelte/lib/TrashIcon"
 	import ChapterModal from "./ChapterModal.svelte"
-	import ConfirmationModal from "$lib/ui/ConfirmationModal.svelte"
+	import ConfirmationModal from "#lib/ui/ConfirmationModal.svelte"
 
 	type ModalContext = {title: string; id: string | undefined}
 
@@ -49,7 +50,7 @@
 <div class="list-container">
 	<button
 		class="back-button"
-		onclick={() => goto("/")}
+		onclick={() => goto(resolve("/(library-screen)"))}
 	>
 		<ArrowLeftIcon
 			size={18}
@@ -70,8 +71,9 @@
 			class="chapter-item"
 			role="button"
 			tabindex="0"
-			onclick={() => goto("/chapter-screen", {state: {storyID, chapterID: chapter.id}})}
-			onkeydown={event => event.key === "Enter" && goto("/chapter-screen", {state: {storyID, chapterID: chapter.id}})}
+			onclick={() => goto(resolve("/chapter-screen"), {state: {storyID, chapterID: chapter.id}})}
+			onkeydown={event =>
+				event.key === "Enter" && goto(resolve("/chapter-screen"), {state: {storyID, chapterID: chapter.id}})}
 		>
 			<div class="chapter-title">{chapter.title}</div>
 			<div class="chapter-actions">

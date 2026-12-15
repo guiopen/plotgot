@@ -1,4 +1,4 @@
-import {loadStories} from "$lib/data/stories.svelte"
+import {loadStories} from "#lib/data/stories.svelte.ts"
 import {LogService} from "../../bindings/github.com/wailsapp/wails/v3/pkg/services/log/index"
 
 export const prerender = true
