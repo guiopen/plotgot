@@ -32,7 +32,7 @@ func main() {
 		Width:            1024,
 		Height:           768,
 		Frameless:        true,
-		BackgroundColour: application.NewRGB(27, 38, 54),
+		BackgroundColour: application.NewRGB(27, 38, 54), // detect the theme and set it accordingly
 		URL:              "/",
 	})
 
