@@ -7,6 +7,7 @@ import (
 	"plotgot/backend"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
+	wailslog "github.com/wailsapp/wails/v3/pkg/services/log"
 )
 
 //go:embed all:frontend/dist
@@ -26,6 +27,7 @@ func main() {
 	app.RegisterService(application.NewService(&backend.StoryService{}))
 	app.RegisterService(application.NewService(backend.NewChapterService(app.Logger)))
 	app.RegisterService(application.NewService(&backend.SettingsService{}))
+	app.RegisterService(application.NewService(wailslog.NewWithConfig(&wailslog.Config{Logger: app.Logger})))
 
 	app.Window.NewWithOptions(application.WebviewWindowOptions{
 		Title:            "Plotgot",

@@ -1,1 +1,0 @@
-- check how the new logs work in wails v3 and develop a solution for loggin on the frontend now that there is no more wails runtime logs exposed
